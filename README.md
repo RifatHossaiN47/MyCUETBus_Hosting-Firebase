@@ -1,257 +1,151 @@
-# MyCUETBus Download Portal
+# 🌐 MyCUETBus Web Portal & Distribution Service
 
-A modern, responsive web portal for downloading the MyCUETBus Android application, built and deployed on Firebase Hosting.
+The official web portal and release distribution platform for [MyCUETBus](https://github.com/RifatHossaiN47/MyCUETBus) — a real-time university bus tracking system built for Chittagong University of Engineering & Technology (CUET).
 
-## 🌐 Live Website
+Deployed on **Firebase Hosting** with automated CI/CD via **GitHub Actions**.
 
-**[https://mycuetbus.web.app/](https://mycuetbus.web.app/)**
+🔗 **Live Portal**: [mycuetbus.web.app](https://mycuetbus.web.app/)
 
-## 📱 About MyCUETBus
+---
 
-MyCUETBus is the official CUET (Chittagong University of Engineering & Technology) bus tracking application that helps students:
+## 📌 What This Repository Does
 
-- 🚌 Track university buses in real-time
-- 📍 Share and view bus locations with fellow students
-- 📢 Stay updated with important notices and schedule changes
-- ⏰ Never miss their ride again
+While the core mobile application code is located in the [MyCUETBus repository](https://github.com/RifatHossaiN47/MyCUETBus), this repository manages the web distribution and update infrastructure:
 
-## 🎯 Project Purpose
+1. **Student Download Portal**: A fast, responsive web portal where CUET students and drivers can download the latest Android APK directly without needing third-party app stores.
+2. **In-App Update Endpoint (`version.json`)**: Serves the version manifest that the mobile application queries on launch to check for updates.
+3. **Automated Deployment**: GitHub Actions workflow automatically tests and publishes updates to the live Firebase CDN on every push to `main`.
 
-This repository contains the download portal website for the MyCUETBus Android application. Students can visit the website to download the latest APK version directly to their Android devices.
+---
 
-## 🏗️ Project Structure
+## 📱 Current Release Details
+
+| Specification | Details |
+| :--- | :--- |
+| **Current Version** | `v5.0.0` |
+| **Package Size** | ~112 MB |
+| **Compatibility** | Android 6.0 (API 23) and above |
+| **Direct APK File** | [`MyCUETBusV5.apk`](https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v5.0.0/MyCUETBusV5.apk) |
+| **Version Manifest** | [`/version.json`](https://mycuetbus.web.app/version.json) |
+
+---
+
+## 🏗️ System Workflow
 
 ```
-.
-├── .firebase/                    # Firebase cache and config
-├── .github/
-│   └── workflows/
-│       ├── firebase-hosting-merge.yml          # Auto-deploy on merge to main
-│       └── firebase-hosting-pull-request.yml   # Preview deploy on PRs
+[ Developer / CI ] 
+       │
+       ▼ (git push main)
+[ GitHub Actions ] ──► Deploy ──► [ Firebase Hosting CDN ] (mycuetbus.web.app)
+                                         │
+                   ┌─────────────────────┴─────────────────────┐
+                   ▼                                           ▼
+          [ Student / Driver ]                        [ MyCUETBus App ]
+      Visits portal & downloads                   Fetches /version.json
+    latest APK via GitHub Releases                to check for updates
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Hosting & CDN**: Firebase Hosting (SSL, HTTP/2, global CDN caching)
+- **Frontend**: Clean Semantic HTML5, Vanilla CSS3, Vanilla JavaScript
+- **CI/CD Pipeline**: GitHub Actions (`firebase-hosting-merge.yml`, `firebase-hosting-pull-request.yml`)
+- **Distribution**: GitHub Releases integration for direct APK downloads
+
+---
+
+## 📂 Project Structure
+
+```
+MyCUETBusDeployFIREBASE/
+├── .github/workflows/
+│   ├── firebase-hosting-merge.yml         # Auto-deploy to live site on merge
+│   └── firebase-hosting-pull-request.yml  # PR preview channel deployment
 ├── public/
-│   ├── 404.html                 # Custom 404 error page
-│   ├── index.html               # Main landing page
-│   ├── version.json             # App version information
-│   ├── icon.png                 # MyCUETBus app icon
-│   └── KrakenByte2.png         # Company logo
-├── .firebaserc                  # Firebase project configuration
-├── firebase.json                # Firebase hosting rules
-└── .gitignore                   # Git ignore rules
+│   ├── index.html                         # Download portal landing page
+│   ├── 404.html                           # Custom 404 error page
+│   ├── version.json                       # Remote version manifest for mobile app
+│   ├── icon.png                           # App logo asset
+│   └── KrakenByte2.png                    # Organization branding logo
+├── .firebaserc                            # Firebase project binding (mycuetbus)
+├── firebase.json                          # Firebase Hosting configuration
+├── LICENSE                                # MIT License
+└── README.md                              # Repository documentation
 ```
 
-## ✨ Features
+---
 
-### Website Features
-- **Modern Design**: Clean, gradient-based UI with smooth animations
-- **Responsive Layout**: Optimized for all device sizes (mobile, tablet, desktop)
-- **Direct APK Download**: One-click download with loading states and visual feedback
-- **App Showcase**: Highlights key features with attractive feature cards
-- **Social Links**: Easy access to developer's social profiles (Facebook, LinkedIn, Email)
-- **SEO Optimized**: Meta tags and Open Graph tags for better discoverability
-- **Accessibility**: Keyboard navigation support and reduced motion preferences
-- **Interactive UI**: Hover effects, smooth transitions, and loading animations
+## 💻 Local Setup
 
-### Technical Features
-- **Firebase Hosting**: Fast, secure, and reliable CDN-powered hosting
-- **Auto-deployment**: GitHub Actions workflow for CI/CD pipeline
-- **Custom 404 Page**: User-friendly error handling
-- **Version Control**: JSON-based version tracking
-- **Font Awesome Icons**: Professional iconography throughout
-- **Google Fonts**: Inter font family for modern typography
-- **CSS Variables**: Maintainable theming system
-- **Mobile-First Design**: Optimized for mobile devices with responsive breakpoints
+To preview or modify the landing page locally:
 
-## 🚀 Deployment
+### 1. Prerequisites
+- [Node.js](https://nodejs.org/) (v16+)
+- Firebase CLI: `npm install -g firebase-tools`
 
-The website is automatically deployed using GitHub Actions:
-
-1. **Production Deploy**: Automatically deploys to production when changes are merged to the main branch
-2. **Preview Deploy**: Creates temporary preview URLs for pull requests to test changes before merging
-
-### GitHub Actions Workflows
-- **Production Deployment**: Triggered on push to main branch
-- **Preview Deployment**: Triggered on pull request creation/updates
-
-## 📥 Current Version
-
-**Version**: 3.0.0  
-**APK Size**: ~25 MB  
-**Minimum Android**: 6.0+  
-**Download URL**: [Latest Release](https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v3.0.0/MyCUETBusV3.apk)
-
-Version information is dynamically maintained in [`version.json`](public/version.json).
-
-## 🛠️ Local Development
-
-### Prerequisites
-- Node.js (v14 or higher)
-- Firebase CLI
-- Git
-
-### Setup Instructions
-
-1. **Clone the repository**:
+### 2. Run Locally
 ```bash
+# Clone the repository
 git clone https://github.com/RifatHossaiN47/MyCUETBusDeployFIREBASE.git
 cd MyCUETBusDeployFIREBASE
-```
 
-2. **Install Firebase CLI** (if not already installed):
-```bash
-npm install -g firebase-tools
-```
-
-3. **Login to Firebase**:
-```bash
+# Authenticate with Firebase
 firebase login
-```
 
-4. **Serve locally**:
-```bash
+# Start local server
 firebase serve
 ```
+Open `http://localhost:5000` in your browser.
 
-The website will be available at `http://localhost:5000`
+---
 
-### Testing
-- Test on multiple devices and browsers
-- Check responsive design at different screen sizes
-- Verify all download links are working
-- Test social media links
+## 🚀 Releasing a New Version
 
-## 🚢 Manual Deployment
+When releasing an updated APK:
 
-To manually deploy to Firebase Hosting:
+1. **Update `public/version.json`**:
+   ```json
+   {
+     "version": "X.X.X",
+     "updateUrl": "https://mycuetbus.web.app"
+   }
+   ```
 
-```bash
-firebase deploy
-```
+2. **Update `public/index.html`**:
+   - Update the download `href` to point to the new GitHub release APK.
+   - Update the version string and size in the info section.
 
-For hosting only:
-```bash
-firebase deploy --only hosting
-```
+3. **Deploy**:
+   ```bash
+   git add .
+   git commit -m "release: bump download portal to vX.X.X"
+   git push origin main
+   ```
+   GitHub Actions will automatically deploy the changes to the live site.
 
-## 📝 Updating the App Version
+---
 
-To update the app version available for download:
+## 🔗 Related Repositories
 
-1. **Update the download URL** in [`public/index.html`](public/index.html):
-```html
-<a href="https://github.com/RifatHossaiN47/MyCUETBus/releases/download/vX.X.X/MyCUETBusVX.apk"
-```
+- 📱 **[MyCUETBus Mobile App](https://github.com/RifatHossaiN47/MyCUETBus)**: Core React Native / Expo application for students and drivers.
+- 📡 **[MyCUETBus MQTT Bridge](https://github.com/RifatHossaiN47/mycuetbus-mqtt-bridge)**: IoT telemetry bridge syncing hardware GPS trackers with Firebase Realtime Database.
 
-2. **Update version information** in [`public/version.json`](public/version.json):
-```json
-{
-  "version": "X.X.X",
-  "updateUrl": "https://mycuetbus.web.app"
-}
-```
+---
 
-3. **Update the version display** in [`public/index.html`](public/index.html):
-```html
-<strong>Version:</strong> X.X.X | <strong>Size:</strong> ~XX MB
-```
-
-4. **Commit and push changes**:
-```bash
-git add .
-git commit -m "Update app version to vX.X.X"
-git push origin main
-```
-
-The website will automatically deploy with the new version information.
-
-## 🎨 Design Features
-
-- **Color Scheme**: Purple gradient primary theme with green success colors
-- **Typography**: Inter font family for clean, modern look
-- **Animations**: 
-  - Floating logo animation
-  - Button hover effects
-  - Card lift effects on hover
-  - Smooth loading spinner
-- **Responsive Breakpoints**: 
-  - Desktop: 1200px max-width
-  - Tablet: 768px
-  - Mobile: 480px
-
-## 👨‍💻 Developer
+## 👨‍💻 Author
 
 **MD Rifat Hossain**  
-KrakenByte Technologies
+Chittagong University of Engineering & Technology (CUET)  
+KrakenByte Technologies  
 
-- 🌐 Website: [krakenbyte.com](https://krakenbyte.com)
-- 📧 Email: [rifat8851@gmail.com](mailto:rifat8851@gmail.com)
-- 💼 LinkedIn: [rifathossain47](https://www.linkedin.com/in/rifathossain47/)
-- 📘 Facebook: [rifathossain4777](https://www.facebook.com/rifathossain4777/)
+- GitHub: [@rifathossain47](https://github.com/rifathossain47)  
+- Email: [rifat8851@gmail.com](mailto:rifat8851@gmail.com)  
+- LinkedIn: [rifathossain47](https://www.linkedin.com/in/rifathossain47/)  
 
-## 🔒 Security
-
-- All external links use `rel="noopener"` for security
-- HTTPS enforced through Firebase Hosting
-- No sensitive data stored in the repository
-- Direct APK download from GitHub releases
-
-## 🌟 Key Features of Landing Page
-
-1. **Header Section**
-   - Animated gradient background
-   - KrakenByte Technologies branding
-   - Floating logo effect
-
-2. **App Showcase**
-   - Large app icon with 3D hover effect
-   - Clear app description
-   - Feature highlights
-
-3. **Feature Cards**
-   - Real-time Tracking
-   - Location Sharing
-   - Notices & Updates
-
-4. **Download Section**
-   - Prominent download button
-   - Version and size information
-   - Loading state animation
-   - Android version requirements
-
-5. **Footer**
-   - Social media links
-   - Company information
-   - Contact details
+---
 
 ## 📄 License
 
-© 2025 KrakenByte Technologies. All rights reserved.
-
-## 🎓 Made For
-
-**CUET Students** - Made with ❤️
-
----
-
-## 🔗 Related Links
-
-- **Main App Repository**: [MyCUETBus](https://github.com/RifatHossaiN47/MyCUETBus)
-- **Download Portal**: [https://mycuetbus.web.app/](https://mycuetbus.web.app/)
-- **Latest Release**: [GitHub Releases](https://github.com/RifatHossaiN47/MyCUETBus/releases)
-
-## 🐛 Bug Reports
-
-If you encounter any issues with the download portal, please open an issue on GitHub or contact the developer directly.
-
-## 💡 Future Enhancements
-
-- [ ] Add multi-language support
-- [ ] Implement download analytics dashboard
-- [ ] Add app screenshots gallery
-- [ ] Create changelog section
-- [ ] Add FAQ section for common questions
-- [ ] Implement dark mode toggle
-- [ ] Add QR code for quick download
-
----
-
-**Star ⭐ this repository if you find it helpful!**
+Distributed under the [MIT License](LICENSE).
