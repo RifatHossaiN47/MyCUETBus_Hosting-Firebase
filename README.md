@@ -136,7 +136,7 @@ When releasing an updated APK:
 
 ## 👨‍💻 Author
 
-**MD Rifat Hossain**  
+**Md Rifat Hossen**  
 Chittagong University of Engineering & Technology (CUET)  
 KrakenByte Technologies  
 
