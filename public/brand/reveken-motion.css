@@ -1,0 +1,189 @@
+/* ============================================================================
+ * REVEKEN OFFICIAL MOTION IDENTITY v2.1 (SEALED)
+ *   - .rvk-motion-m6         -> M6-LOCKED 24/7 Homepage Ambient Breath (Polished)
+ *   - .rvk-motion-f2-once    -> F2-LOCKED Stacked / Symbol Intro & Outro (Locks Solid)
+ *   - .rvk-motion-f2-horiz-once -> F2-LOCKED Horizontal Lockup Outro (Locks Solid)
+ *   - .rvk-motion-f2-loop    -> F2-LOCKED Continuous Showcase Loop (/about#identity)
+ * Strictly monochrome, compositor-safe, WCAG reduced-motion static default.
+ * ============================================================================ */
+
+:root {
+  --rvk-motion-speed: 1;
+  --rvk-spring: linear(
+    0, 0.012 1.2%, 0.052 2.5%, 0.21 5%, 0.72 11%, 1.04 16%, 1.13 20%,
+    1.11 25%, 1.01 33%, 0.975 42%, 0.996 56%, 1.003 74%, 1
+  );
+  --rvk-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --rvk-sine: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --rvk-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.rvk-crest .bw-part,
+.rvk-crest .bw-crown-outline-part {
+  transform-box: fill-box;
+  will-change: transform, opacity;
+}
+
+.rvk-crest .w-tr,
+.rvk-crest .w-mr,
+.rvk-crest .w-lr {
+  transform-origin: 0% 55%;
+}
+
+.rvk-crest .w-tl,
+.rvk-crest .w-ml,
+.rvk-crest .w-ll {
+  transform-origin: 100% 55%;
+}
+
+.rvk-crest .w-crown,
+.rvk-crest .bw-crown-outline-part {
+  transform-origin: 50% 55%;
+}
+
+.rvk-crest .bw-crown-outline-part {
+  opacity: 0;
+}
+
+.rvk-paused * {
+  animation-play-state: paused !important;
+}
+
+/* M6-LOCKED Keyframes (Polished Sinusoidal Flight) */
+@keyframes rvkM6TopR { 0%, 100% { transform: rotate(1.2deg) translateY(0px); } 50% { transform: rotate(-6.5deg) translateY(-1.8px); } }
+@keyframes rvkM6TopL { 0%, 100% { transform: rotate(-1.2deg) translateY(0px); } 50% { transform: rotate(6.5deg) translateY(-1.8px); } }
+@keyframes rvkM6MidR { 0%, 100% { transform: rotate(0.9deg) translateY(0px); } 50% { transform: rotate(-4.8deg) translateY(-1.4px); } }
+@keyframes rvkM6MidL { 0%, 100% { transform: rotate(-0.9deg) translateY(0px); } 50% { transform: rotate(4.8deg) translateY(-1.4px); } }
+@keyframes rvkM6LowR { 0%, 100% { transform: rotate(0.6deg) translateY(0px); } 50% { transform: rotate(-3.2deg) translateY(-1.0px); } }
+@keyframes rvkM6LowL { 0%, 100% { transform: rotate(-0.6deg) translateY(0px); } 50% { transform: rotate(3.2deg) translateY(-1.0px); } }
+@keyframes rvkM6Crown { 0%, 100% { transform: translateY(0.8px); } 50% { transform: translateY(-2.4px); } }
+
+/* F2-LOCKED One-Shot Keyframes (Locks Solid at 100%) */
+@keyframes rvkF2OutlineOnce {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  35% { stroke-dashoffset: 0; opacity: 1; }
+  50%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes rvkF2CrownOnce {
+  0%, 30% { opacity: 0; transform: translateX(0) scale(0.92); }
+  39% { opacity: 1; transform: translateX(-1.8px) scale(1.04); }
+  48% { opacity: 1; transform: translateX(1.6px) scale(1.02); }
+  56%, 100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes rvkF2SlideROnce {
+  0%, 46% { opacity: 0; transform: translate(-28px, 11.2px) scaleX(0.75); }
+  58% { opacity: 1; }
+  75% { opacity: 1; transform: rotate(-4deg) translate(4px, -1.6px) scaleX(1.02); }
+  100% { opacity: 1; transform: rotate(0deg) translate(0, 0) scaleX(1); }
+}
+@keyframes rvkF2SlideLOnce {
+  0%, 46% { opacity: 0; transform: translate(28px, 11.2px) scaleX(0.75); }
+  58% { opacity: 1; }
+  75% { opacity: 1; transform: rotate(4deg) translate(-4px, -1.6px) scaleX(1.02); }
+  100% { opacity: 1; transform: rotate(0deg) translate(0, 0) scaleX(1); }
+}
+@keyframes rvkF2WmOnce {
+  0%, 60% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: translateY(6px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+/* F2-LOCKED Horizontal Lockup Keyframes */
+@keyframes rvkF2HorizGlideOnce {
+  0%, 56% { transform: translateX(96px); }
+  84%, 100% { transform: translateX(0px); }
+}
+@keyframes rvkF2HorizWmWipeOnce {
+  0%, 62% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-10px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+
+/* F2-LOCKED Showcase Loop Keyframes */
+@keyframes rvkF2OutlineLoop {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  22% { stroke-dashoffset: 0; opacity: 1; }
+  32%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes rvkF2CrownLoop {
+  0%, 20% { opacity: 0; transform: translateX(0) scale(0.92); }
+  25% { opacity: 1; transform: translateX(-1.8px) scale(1.04); }
+  30% { opacity: 1; transform: translateX(1.6px) scale(1.02); }
+  35%, 90% { opacity: 1; transform: translateX(0) scale(1); }
+  97%, 100% { opacity: 0; transform: scale(0.95); }
+}
+@keyframes rvkF2SlideRLoop {
+  0%, 30% { opacity: 0; transform: translate(-28px, 11.2px) scaleX(0.75); }
+  38% { opacity: 1; }
+  48% { opacity: 1; transform: rotate(-4deg) translate(4px, -1.6px) scaleX(1.02); }
+  59%, 90% { opacity: 1; transform: rotate(0deg) translate(0, 0) scaleX(1); }
+  97%, 100% { opacity: 0; transform: rotate(0deg) translate(0, 0); }
+}
+@keyframes rvkF2SlideLLoop {
+  0%, 30% { opacity: 0; transform: translate(28px, 11.2px) scaleX(0.75); }
+  38% { opacity: 1; }
+  48% { opacity: 1; transform: rotate(4deg) translate(-4px, -1.6px) scaleX(1.02); }
+  59%, 90% { opacity: 1; transform: rotate(0deg) translate(0, 0) scaleX(1); }
+  97%, 100% { opacity: 0; transform: rotate(0deg) translate(0, 0); }
+}
+@keyframes rvkF2WmLoop {
+  0%, 50% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: translateY(6px); }
+  66%, 90% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+  97%, 100% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: translateY(0); }
+}
+
+/* Enable motion ONLY inside prefers-reduced-motion: no-preference */
+@media (prefers-reduced-motion: no-preference) {
+  .rvk-motion-m6 .w-tr { animation: rvkM6TopR calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) infinite; }
+  .rvk-motion-m6 .w-tl { animation: rvkM6TopL calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) infinite; }
+  .rvk-motion-m6 .w-mr { animation: rvkM6MidR calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) calc(0.13s * var(--rvk-motion-speed)) infinite; }
+  .rvk-motion-m6 .w-ml { animation: rvkM6MidL calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) calc(0.13s * var(--rvk-motion-speed)) infinite; }
+  .rvk-motion-m6 .w-lr { animation: rvkM6LowR calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) calc(0.26s * var(--rvk-motion-speed)) infinite; }
+  .rvk-motion-m6 .w-ll { animation: rvkM6LowL calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) calc(0.26s * var(--rvk-motion-speed)) infinite; }
+  .rvk-motion-m6 .w-crown { animation: rvkM6Crown calc(3.6s * var(--rvk-motion-speed)) var(--rvk-sine) infinite; }
+
+  .rvk-motion-f2-once .bw-crown-outline-part {
+    stroke-dasharray: 100; stroke-dashoffset: 100;
+    animation: rvkF2OutlineOnce calc(2.6s * var(--rvk-motion-speed)) ease-out 1 both;
+  }
+  .rvk-motion-f2-once .w-crown { animation: rvkF2CrownOnce calc(2.6s * var(--rvk-motion-speed)) ease-out 1 both; }
+  .rvk-motion-f2-once .w-tr { animation: rvkF2SlideROnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) 1 both; }
+  .rvk-motion-f2-once .w-tl { animation: rvkF2SlideLOnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) 1 both; }
+  .rvk-motion-f2-once .w-mr { animation: rvkF2SlideROnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.07s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-once .w-ml { animation: rvkF2SlideLOnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.07s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-once .w-lr { animation: rvkF2SlideROnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.14s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-once .w-ll { animation: rvkF2SlideLOnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.14s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-once .rvk-wm { animation: rvkF2WmOnce calc(2.6s * var(--rvk-motion-speed)) var(--rvk-smooth) 1 both; }
+
+  .rvk-motion-f2-horiz-once .rvk-horiz-rig {
+    animation: rvkF2HorizGlideOnce calc(3.0s * var(--rvk-motion-speed)) var(--rvk-smooth) 1 both;
+  }
+  .rvk-motion-f2-horiz-once .bw-crown-outline-part {
+    stroke-dasharray: 100; stroke-dashoffset: 100;
+    animation: rvkF2OutlineOnce calc(2.4s * var(--rvk-motion-speed)) ease-out 1 both;
+  }
+  .rvk-motion-f2-horiz-once .w-crown { animation: rvkF2CrownOnce calc(2.4s * var(--rvk-motion-speed)) ease-out 1 both; }
+  .rvk-motion-f2-horiz-once .w-tr { animation: rvkF2SlideROnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) 1 both; }
+  .rvk-motion-f2-horiz-once .w-tl { animation: rvkF2SlideLOnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) 1 both; }
+  .rvk-motion-f2-horiz-once .w-mr { animation: rvkF2SlideROnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.06s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-horiz-once .w-ml { animation: rvkF2SlideLOnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.06s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-horiz-once .w-lr { animation: rvkF2SlideROnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.12s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-horiz-once .w-ll { animation: rvkF2SlideLOnce calc(2.4s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.12s * var(--rvk-motion-speed)) 1 both; }
+  .rvk-motion-f2-horiz-once .rvk-wm { animation: rvkF2HorizWmWipeOnce calc(3.0s * var(--rvk-motion-speed)) var(--rvk-smooth) 1 both; }
+
+  .rvk-motion-f2-loop .bw-crown-outline-part {
+    stroke-dasharray: 100; stroke-dashoffset: 100;
+    animation: rvkF2OutlineLoop calc(4.1s * var(--rvk-motion-speed)) ease-out infinite both;
+  }
+  .rvk-motion-f2-loop .w-crown { animation: rvkF2CrownLoop calc(4.1s * var(--rvk-motion-speed)) ease-out infinite both; }
+  .rvk-motion-f2-loop .w-tr { animation: rvkF2SlideRLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) infinite both; }
+  .rvk-motion-f2-loop .w-tl { animation: rvkF2SlideLLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) infinite both; }
+  .rvk-motion-f2-loop .w-mr { animation: rvkF2SlideRLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.07s * var(--rvk-motion-speed)) infinite both; }
+  .rvk-motion-f2-loop .w-ml { animation: rvkF2SlideLLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.07s * var(--rvk-motion-speed)) infinite both; }
+  .rvk-motion-f2-loop .w-lr { animation: rvkF2SlideRLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.14s * var(--rvk-motion-speed)) infinite both; }
+  .rvk-motion-f2-loop .w-ll { animation: rvkF2SlideLLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-spring) calc(0.14s * var(--rvk-motion-speed)) infinite both; }
+  .rvk-motion-f2-loop .rvk-wm { animation: rvkF2WmLoop calc(4.1s * var(--rvk-motion-speed)) var(--rvk-smooth) infinite both; }
+}

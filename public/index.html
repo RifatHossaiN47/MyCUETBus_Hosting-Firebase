@@ -2,781 +2,2481 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Download MyCUETBus - Official CUET bus tracking app for students"
+      content="Download MyCUETBus (v5.0.0) — Real-time CUET university bus tracking and IoT transit telemetry mobile app engineered by REVEKEN Systems & Md. Rifat Hossen."
     />
     <meta
       name="keywords"
-      content="CUET, bus, tracking, app, download, students"
+      content="MyCUETBus, CUET bus tracker, REVEKEN, REVEKEN Systems, Md. Rifat Hossen, ESP32 MQTT, CUET campus transit, Android APK"
     />
-    <meta name="author" content="KrakenByte Technologies" />
+    <meta name="author" content="REVEKEN — Md. Rifat Hossen" />
+    <link rel="canonical" href="https://mycuetbus.web.app/" />
 
-    <!-- Open Graph Tags for Social Sharing -->
-    <meta property="og:title" content="Download MyCUETBus App" />
+    <!-- Open Graph & Social -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="MyCUETBus — Official CUET Bus Tracking App | REVEKEN Systems"
+    />
     <meta
       property="og:description"
-      content="Track CUET buses in real-time with our official mobile app"
+      content="Real-time ESP32 + MQTT campus fleet tracking serving 834+ verified CUET students. Engineered by REVEKEN."
     />
-    <meta property="og:image" content="icon.png" />
-    <meta property="og:url" content="https://mycuetbus.web.app" />
+    <meta
+      property="og:image"
+      content="https://mycuetbus.web.app/og-image-1200x630.png"
+    />
+    <meta property="og:url" content="https://mycuetbus.web.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="MyCUETBus — Real-Time Campus Transit | REVEKEN"
+    />
+    <meta
+      name="twitter:description"
+      content="Track CUET university buses in real time. Official Android release engineered by REVEKEN Systems."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mycuetbus.web.app/og-image-1200x630.png"
+    />
 
-    <title>Download MyCUETBus - Official CUET Bus Tracking App</title>
-
-    <!-- Font Awesome -->
-    <script
-      src="https://kit.fontawesome.com/112eea2fba.js"
-      crossorigin="anonymous"
-    ></script>
-
-    <!-- Google Fonts for better typography -->
+    <!-- Sealed REVEKEN Icons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="apple-touch-icon-180x180.png"
+    />
+
+    <title>
+      MyCUETBus — Official CUET Real-Time Bus Tracking App | REVEKEN Systems
+    </title>
+
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
+    <!-- Sealed REVEKEN M6-LOCKED Motion Identity -->
+    <link rel="stylesheet" href="brand/reveken-motion.css" />
+
     <style>
-      /* CSS Variables for consistent theming */
       :root {
-        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        --success-color: #10b981;
-        --success-hover: #059669;
-        --text-primary: #1f2937;
-        --text-secondary: #6b7280;
-        --bg-light: #f8fafc;
-        --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.1);
-        --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.07);
-        --border-radius: 16px;
-        --border-radius-small: 8px;
+        --bg-black: #000000;
+        --bg-plate: #050505;
+        --bg-white: #ffffff;
+        --bg-subtle: #fafafa;
+        --ink-white: #ffffff;
+        --ink-white-muted: #a3a3a3;
+        --ink-white-soft: #d4d4d4;
+        --ink-black: #000000;
+        --ink-gray: #525252;
+        --border-dark: rgba(255, 255, 255, 0.16);
+        --border-light: #e5e5e5;
+        --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono:
+          "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --target-size: 24px;
       }
 
-      /* Reset and base styles */
-      * {
+      @media (pointer: coarse) {
+        :root {
+          --target-size: 44px;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg-black);
+        color: var(--ink-black);
+        scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
       }
 
       body {
-        font-family:
-          "Inter",
-          -apple-system,
-          BlinkMacSystemFont,
-          sans-serif;
-        line-height: 1.6;
-        color: var(--text-primary);
-        background: var(--bg-light);
-        overflow-x: hidden;
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        background-color: var(--bg-white);
+        color: var(--ink-black);
+        overflow-wrap: break-word;
       }
 
-      /* Container for better content width control */
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
+      img,
+      video,
+      svg {
+        max-inline-size: 100%;
+        block-size: auto;
       }
 
-      /* Enhanced Header */
-      .header {
-        background: var(--primary-gradient);
-        padding: 40px 0;
-        text-align: center;
-        color: white;
-        position: relative;
-        overflow: hidden;
+      :where(a, code) {
+        overflow-wrap: anywhere;
       }
 
-      .header::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
-        animation: float 20s linear infinite;
+      /* Selective typographic line balancing */
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
       }
 
-      @keyframes float {
-        0% {
-          transform: translateX(-100px) translateY(-100px);
-        }
-        100% {
-          transform: translateX(100px) translateY(100px);
-        }
+      p,
+      li {
+        text-wrap: pretty;
       }
 
-      .header-content {
-        position: relative;
-        z-index: 2;
-      }
-
-      .header .logo {
-        width: 120px;
-        height: 115px;
-        border-radius: var(--border-radius);
-        box-shadow: var(--shadow-soft);
-        margin-bottom: 20px;
-        animation: logoFloat 3s ease-in-out infinite;
-        border: 4px solid rgba(255, 255, 255, 0.2);
-      }
-
-      @keyframes logoFloat {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      .header h1 {
-        font-size: clamp(1.8rem, 4vw, 2.5rem);
-        font-weight: 700;
-        margin-bottom: 8px;
-        letter-spacing: -0.025em;
-      }
-
-      .header p {
-        font-size: clamp(1rem, 2vw, 1.2rem);
-        opacity: 0.9;
-        font-weight: 300;
-      }
-
-      /* Main Content Area */
-      .main-content {
-        padding: 60px 0;
-      }
-
-      /* App Showcase Section */
-      .app-showcase {
-        text-align: center;
-        margin-bottom: 60px;
-      }
-
-      .app-icon {
-        width: 150px;
-        height: 150px;
-        margin: 0 auto 30px;
-        border-radius: 32px;
-        box-shadow: var(--shadow-soft);
-        transition: transform 0.3s ease;
-        border: 8px solid white;
-      }
-
-      .app-icon:hover {
-        transform: scale(1.05) rotateY(5deg);
-      }
-
-      .app-title {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 700;
-        margin-bottom: 16px;
-        background: var(--primary-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .app-description {
-        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-        color: var(--text-secondary);
-        max-width: 600px;
-        margin: 0 auto 40px;
-        line-height: 1.7;
-      }
-
-      /* Enhanced Download Section */
-      .download-section {
-        background: white;
-        padding: 50px 40px;
-        border-radius: var(--border-radius);
-        box-shadow: var(--shadow-card);
-        text-align: center;
-        margin-bottom: 60px;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-      }
-
-      .download-title {
-        font-size: clamp(1.5rem, 3vw, 2rem);
+      /* Accessibility: Skip Link & High-Contrast Focus */
+      .skip-link {
+        position: fixed;
+        inset-block-start: -100%;
+        inset-inline-start: 1rem;
+        z-index: 100;
+        background: var(--bg-white);
+        color: var(--ink-black);
+        border: 2px solid var(--ink-black);
+        padding: 0.625rem 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
         font-weight: 600;
-        margin-bottom: 12px;
-      }
-
-      .download-subtitle {
-        color: var(--text-secondary);
-        margin-bottom: 30px;
-        font-size: clamp(1rem, 2vw, 1.1rem);
-      }
-
-      .download-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--success-color);
-        color: white;
-        padding: 18px 36px;
-        border: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         text-decoration: none;
-        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-        font-weight: 600;
-        border-radius: var(--border-radius-small);
-        box-shadow: var(--shadow-card);
-        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        min-width: 200px;
-        gap: 12px;
       }
 
-      .download-button:hover {
-        background: var(--success-hover);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+      .skip-link:focus {
+        inset-block-start: 1rem;
       }
 
-      .download-button:active {
-        transform: translateY(0px);
+      :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
       }
 
-      .download-info {
-        margin-top: 20px;
-        padding: 16px;
-        background: #f0f9ff;
-        border-radius: var(--border-radius-small);
-        border-left: 4px solid #0ea5e9;
-      }
-
-      .download-info p {
-        color: #0c4a6e;
-        font-size: 0.9rem;
-        margin: 0;
-      }
-
-      /* Features Section */
-      .features {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-        margin-bottom: 60px;
-      }
-
-      .feature-card {
-        background: white;
-        padding: 30px;
-        border-radius: var(--border-radius);
-        box-shadow: var(--shadow-card);
-        text-align: center;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-      }
-
-      .feature-card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .feature-icon {
-        font-size: 3rem;
-        margin-bottom: 20px;
-        background: var(--primary-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .feature-title {
-        font-size: 1.3rem;
-        font-weight: 600;
-        margin-bottom: 12px;
-      }
-
-      .feature-description {
-        color: var(--text-secondary);
-        line-height: 1.6;
-      }
-
-      /* Enhanced Footer */
-      .footer {
-        background: var(--text-primary);
-        color: white;
-        text-align: center;
-        padding: 60px 0 40px;
-        margin-top: 80px;
-      }
-
-      .footer-content {
-        margin-bottom: 40px;
-      }
-
-      .footer h3 {
-        font-size: 1.5rem;
-        margin-bottom: 20px;
-        font-weight: 600;
-      }
-
-      .social-icons {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        margin-bottom: 40px;
-      }
-
-      .social-icons a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 50px;
-        height: 50px;
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-      }
-
-      .social-icons a:hover {
-        background: var(--success-color);
-        transform: translateY(-3px);
-      }
-
-      .footer-info {
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        padding-top: 30px;
-        color: rgba(255, 255, 255, 0.7);
-      }
-
-      .footer-info a {
-        color: var(--success-color);
-        text-decoration: none;
-        transition: color 0.3s ease;
-      }
-
-      .footer-info a:hover {
-        color: white;
-      }
-
-      /* Loading State */
-      .loading {
-        display: none;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .spinner {
-        width: 20px;
-        height: 20px;
-        border: 2px solid transparent;
-        border-top: 2px solid currentColor;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
+      @media (forced-colors: active) {
+        :focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 3px;
         }
       }
 
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .container {
-          padding: 0 16px;
-        }
+      :where(
+        button,
+        [role="button"],
+        nav a,
+        summary,
+        .btn-primary,
+        .btn-outline,
+        .btn-mono-dark,
+        .btn-mono-light
+      ) {
+        min-block-size: var(--target-size);
+        min-inline-size: var(--target-size);
+      }
 
-        .header {
-          padding: 30px 0;
-        }
+      /* Container */
+      .wrap {
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: max(1.25rem, env(safe-area-inset-left, 0px))
+          max(1.25rem, env(safe-area-inset-right, 0px));
+      }
 
-        .download-section {
-          padding: 40px 20px;
-          margin: 0 16px 40px;
-        }
-
-        .features {
-          grid-template-columns: 1fr;
-          gap: 20px;
-          margin: 0 16px 40px;
-        }
-
-        .social-icons {
-          gap: 15px;
-        }
-
-        .social-icons a {
-          width: 45px;
-          height: 45px;
-          font-size: 1.3rem;
+      @media (min-width: 640px) {
+        .wrap {
+          padding-inline: max(2rem, env(safe-area-inset-left, 0px))
+            max(2rem, env(safe-area-inset-right, 0px));
         }
       }
 
-      @media (max-width: 480px) {
-        .app-icon {
-          width: 120px;
-          height: 120px;
-        }
-
-        .download-button {
-          padding: 16px 24px;
-          min-width: 180px;
-        }
-      }
-
-      /* Developer Section */
-      .developer-section {
-        background: white;
-        padding: 50px 40px;
-        border-radius: var(--border-radius);
-        box-shadow: var(--shadow-card);
-        margin-bottom: 60px;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        display: flex;
-        align-items: flex-start;
-        gap: 30px;
-        flex-wrap: wrap;
-      }
-
-      .developer-section-left {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex: 1;
-        min-width: 260px;
-      }
-
-      .developer-avatar {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: var(--primary-gradient);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        color: white;
-        flex-shrink: 0;
-        box-shadow: var(--shadow-card);
-      }
-
-      .developer-meta h3 {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-bottom: 4px;
-      }
-
-      .developer-meta .developer-role {
-        font-size: 0.9rem;
-        color: var(--text-secondary);
+      .mono-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
         font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      /* Sticky Top Bar */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: rgba(0, 0, 0, 0.96);
+        color: var(--ink-white);
+        border-bottom: 1px solid var(--border-dark);
+        backdrop-filter: blur(10px);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      .header-inner {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        min-block-size: 4rem;
+        padding-block: 0.625rem;
       }
 
-      .developer-divider {
-        width: 1px;
-        background: rgba(0, 0, 0, 0.08);
-        align-self: stretch;
-        min-height: 60px;
-      }
-
-      .developer-support {
-        flex: 2;
-        min-width: 260px;
-      }
-
-      .developer-support h4 {
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text-primary);
-        margin-bottom: 8px;
-        display: flex;
+      .brand-cluster {
+        display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        gap: 0.75rem;
+        min-inline-size: 0;
       }
 
-      .developer-support p {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.7;
-        margin-bottom: 14px;
-      }
-
-      .support-email-btn {
+      .brand-link {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        background: #f0f9ff;
-        color: #0369a1;
-        padding: 10px 18px;
-        border-radius: var(--border-radius-small);
+        color: var(--ink-white);
         text-decoration: none;
-        font-size: 0.9rem;
+        padding-block: 0.25rem;
+        transition: opacity 180ms ease;
+      }
+
+      .brand-link:hover {
+        opacity: 0.78;
+      }
+
+      .brand-lockup-svg {
+        height: 28px;
+        width: auto;
+        display: block;
+      }
+
+      @media (min-width: 640px) {
+        .brand-lockup-svg {
+          height: 32px;
+        }
+      }
+
+      .brand-slash {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: #737373;
+        user-select: none;
+      }
+
+      .product-tag {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
         font-weight: 600;
-        border: 1px solid #bae6fd;
-        transition: all 0.3s ease;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-white);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        padding: 0.25rem 0.55rem;
       }
 
-      .support-email-btn:hover {
-        background: #0369a1;
-        color: white;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+      .primary-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.5rem;
+        list-style: none;
       }
 
-      @media (max-width: 768px) {
-        .developer-section {
-          padding: 30px 20px;
-          margin: 0 16px 40px;
-          flex-direction: column;
-          gap: 20px;
+      .primary-nav a {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #d4d4d4;
+        padding-block: 0.25rem;
+        transition: color 160ms ease;
+      }
+
+      .primary-nav a:hover {
+        color: var(--ink-white);
+      }
+
+      /* Hero Monolith */
+      .hero-monolith {
+        background-color: var(--bg-black);
+        color: var(--ink-white);
+        border-bottom: 1px solid var(--border-dark);
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.055) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.055) 1px,
+            transparent 1px
+          );
+        background-size: 72px 72px;
+        padding-block: 3.5rem 4rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero-monolith {
+          padding-block: 4.75rem 5rem;
         }
+      }
 
-        .developer-divider {
-          width: 100%;
-          height: 1px;
-          min-height: unset;
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+          gap: 3.25rem;
         }
       }
 
-      /* Accessibility improvements */
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
+      .hero-copy {
+        min-inline-size: 0;
+      }
+
+      .hero-title {
+        margin-top: 1.15rem;
+        font-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.85rem);
+        font-weight: 600;
+        line-height: 1.07;
+        letter-spacing: -0.035em;
+        color: var(--ink-white);
+      }
+
+      .hero-desc {
+        margin-top: 1.35rem;
+        max-width: 40rem;
+        font-size: 1.02rem;
+        line-height: 1.65;
+        color: var(--ink-white-soft);
+      }
+
+      @media (min-width: 640px) {
+        .hero-desc {
+          font-size: 1.1rem;
         }
       }
 
-      /* Focus styles for keyboard navigation */
-      .download-button:focus,
-      .social-icons a:focus {
-        outline: 2px solid var(--success-color);
-        outline-offset: 2px;
+      .hero-actions {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.875rem;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        background-color: var(--bg-white);
+        color: var(--ink-black);
+        border: 1px solid var(--bg-white);
+        padding: 0.85rem 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #e5e5e5;
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        background-color: var(--bg-black);
+        color: var(--ink-white);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        padding: 0.85rem 1.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 160ms ease;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--ink-white);
+      }
+
+      .release-meta {
+        margin-top: 1.15rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-white-muted);
+        letter-spacing: 0.06em;
+      }
+
+      .release-meta strong {
+        color: var(--ink-white);
+        font-weight: 600;
+      }
+
+      /* Specimen Plate (Hero Right) */
+      .specimen-plate {
+        position: relative;
+        background-color: var(--bg-plate);
+        border: 1px solid var(--border-dark);
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.045) 1px,
+            transparent 1px
+          );
+        background-size: 24px 24px;
+        padding: 1.75rem;
+      }
+
+      .corner {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-color: rgba(255, 255, 255, 0.45);
+        pointer-events: none;
+      }
+      .corner.tl {
+        top: 10px;
+        left: 10px;
+        border-top: 1px solid;
+        border-left: 1px solid;
+      }
+      .corner.tr {
+        top: 10px;
+        right: 10px;
+        border-top: 1px solid;
+        border-right: 1px solid;
+      }
+      .corner.bl {
+        bottom: 10px;
+        left: 10px;
+        border-bottom: 1px solid;
+        border-left: 1px solid;
+      }
+      .corner.br {
+        bottom: 10px;
+        right: 10px;
+        border-bottom: 1px solid;
+        border-right: 1px solid;
+      }
+
+      .plate-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-dark);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-white-muted);
+        text-transform: uppercase;
+      }
+
+      .plate-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--ink-white);
+      }
+
+      .plate-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--ink-white);
+      }
+
+      .plate-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-block: 1.75rem;
+        text-align: center;
+      }
+
+      .specimen-icon-frame {
+        width: 140px;
+        padding: 0.5rem;
+        background-color: var(--bg-white);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .specimen-icon {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .plate-app-name {
+        margin-top: 1.15rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink-white);
+      }
+
+      .plate-app-sub {
+        margin-top: 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-white-muted);
+      }
+
+      .plate-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-top: 1px solid var(--border-dark);
+        padding-top: 1rem;
+      }
+
+      .plate-crest-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--ink-white);
+      }
+
+      .plate-crest-svg {
+        width: 30px;
+        height: 30px;
+        display: block;
+        overflow: visible;
+      }
+
+      .plate-sig {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        line-height: 1.35;
+      }
+
+      .plate-sig strong {
+        display: block;
+        color: var(--ink-white);
+        font-weight: 600;
+      }
+
+      .plate-sig span {
+        color: var(--ink-white-muted);
+      }
+
+      /* 4-Cell Telemetry Bar */
+      .hero-grid,
+      .swiss-grid,
+      .pipeline-grid,
+      .install-steps,
+      .dual-cards,
+      .ecosystem-pills,
+      .footer-grid,
+      .footer-cols {
+        min-inline-size: 0;
+      }
+
+      .hero-grid > *,
+      .telemetry-bar > *,
+      .swiss-grid > *,
+      .pipeline-grid > *,
+      .install-steps > *,
+      .dual-cards > *,
+      .ecosystem-pills > *,
+      .footer-grid > *,
+      .footer-cols > * {
+        min-inline-size: 0;
+      }
+
+      .telemetry-bar {
+        margin-top: 3rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid var(--border-dark);
+        border-left: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 640px) {
+        .telemetry-bar {
+          margin-top: 3.5rem;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .telemetry-cell {
+        border-right: 1px solid var(--border-dark);
+        border-bottom: 1px solid var(--border-dark);
+        background-color: rgba(0, 0, 0, 0.78);
+        padding: 1rem 0.85rem;
+        min-inline-size: 0;
+      }
+
+      @media (min-width: 640px) {
+        .telemetry-cell {
+          padding: 1.25rem 1.15rem;
+        }
+      }
+
+      .telemetry-value {
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 3.8vw, 1.45rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink-white);
+      }
+
+      .telemetry-label {
+        margin-top: 0.35rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-white-soft);
+      }
+
+      /* Section Shared Layout */
+      .band-white {
+        background-color: var(--bg-white);
+        color: var(--ink-black);
+        border-bottom: 1px solid var(--border-light);
+        padding-block: 4.5rem;
+      }
+
+      .band-subtle {
+        background-color: var(--bg-subtle);
+        color: var(--ink-black);
+        border-bottom: 1px solid var(--border-light);
+        padding-block: 4.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .band-white,
+        .band-subtle {
+          padding-block: 5.5rem;
+        }
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      @media (min-width: 768px) {
+        .section-header {
+          flex-direction: row;
+          align-items: flex-end;
+        }
+      }
+
+      .section-title {
+        margin-top: 0.7rem;
+        font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.35rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: var(--ink-black);
+      }
+
+      .section-link {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-black);
+        text-underline-offset: 7px;
+      }
+
+      .section-link:hover {
+        color: var(--ink-gray);
+      }
+
+      /* Capabilities Swiss Grid with Container Query */
+      .cards-container {
+        container: cards / inline-size;
+        margin-top: 2.5rem;
+      }
+
+      .swiss-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--border-light);
+        border-left: 1px solid var(--border-light);
+      }
+
+      @container cards (inline-size > 40rem) {
+        .swiss-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .swiss-card {
+        border-right: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+        background-color: var(--bg-white);
+        padding: 2rem 1.75rem;
+        min-inline-size: 0;
+      }
+
+      .card-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .card-index {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-gray);
+        text-transform: uppercase;
+      }
+
+      .card-icon {
+        width: 22px;
+        height: 22px;
+        color: var(--ink-black);
+        flex-shrink: 0;
+      }
+
+      .swiss-card h3 {
+        margin-top: 1.25rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink-black);
+      }
+
+      .swiss-card p {
+        margin-top: 0.65rem;
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--ink-gray);
+      }
+
+      .card-spec {
+        margin-top: 1.35rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-black);
+        text-transform: uppercase;
+      }
+
+      /* Signal Flow Strip */
+      .pipeline-wrap {
+        margin-top: 2.5rem;
+      }
+
+      .pipeline-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-gray);
+        text-transform: uppercase;
+        margin-bottom: 0.85rem;
+      }
+
+      .pipeline-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--ink-black);
+        border-left: 1px solid var(--ink-black);
+      }
+
+      @media (min-width: 720px) {
+        .pipeline-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .pipeline-node {
+        border-right: 1px solid var(--ink-black);
+        border-bottom: 1px solid var(--ink-black);
+        background-color: var(--bg-subtle);
+        padding: 1.25rem;
+        min-inline-size: 0;
+      }
+
+      .pipeline-step {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-gray);
+        text-transform: uppercase;
+      }
+
+      .pipeline-node strong {
+        display: block;
+        margin-top: 0.45rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink-black);
+      }
+
+      .pipeline-node span {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.82rem;
+        color: var(--ink-gray);
+      }
+
+      /* Install Guide & Native Accordion */
+      .install-steps {
+        margin-top: 2.25rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--border-light);
+        border-left: 1px solid var(--border-light);
+      }
+
+      @media (min-width: 768px) {
+        .install-steps {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .install-step {
+        border-right: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+        background-color: var(--bg-white);
+        padding: 1.75rem 1.5rem;
+      }
+
+      .install-step .step-num {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--ink-black);
+      }
+
+      .install-step h3 {
+        margin-top: 0.75rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink-black);
+      }
+
+      .install-step p {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--ink-gray);
+      }
+
+      .download-strip {
+        margin-top: 1.75rem;
+        border: 1px solid var(--ink-black);
+        background-color: var(--bg-white);
+        padding: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .download-strip-info {
+        min-inline-size: 0;
+      }
+
+      .download-strip-title {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-black);
+      }
+
+      .download-strip-sub {
+        margin-top: 0.35rem;
+        font-size: 0.88rem;
+        color: var(--ink-gray);
+      }
+
+      .download-strip-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn-mono-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        background-color: var(--bg-black);
+        color: var(--ink-white);
+        border: 1px solid var(--bg-black);
+        padding: 0.75rem 1.35rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 160ms ease;
+      }
+
+      .btn-mono-dark:hover {
+        background-color: #262626;
+      }
+
+      .btn-mono-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        background-color: var(--bg-white);
+        color: var(--ink-black);
+        border: 1px solid #d4d4d4;
+        padding: 0.75rem 1.2rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 160ms ease;
+      }
+
+      .btn-mono-light:hover {
+        border-color: var(--ink-black);
+      }
+
+      /* Accessible Native Details Accordion */
+      .faq-wrap {
+        margin-top: 2.75rem;
+      }
+
+      .faq-heading {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-gray);
+        margin-bottom: 0.9rem;
+      }
+
+      .accordion {
+        border-top: 1px solid var(--border-light);
+        border-left: 1px solid var(--border-light);
+        border-right: 1px solid var(--border-light);
+        background-color: var(--bg-white);
+      }
+
+      .accordion details {
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .accordion summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.15rem 1.35rem;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--ink-black);
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+
+      .accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .accordion summary:hover {
+        background-color: var(--bg-subtle);
+      }
+
+      .accordion summary::before {
+        content: "";
+        inline-size: 0.62rem;
+        block-size: 0.62rem;
+        flex-shrink: 0;
+        background-color: currentColor;
+        clip-path: polygon(10% 25%, 50% 72%, 90% 25%, 100% 35%, 50% 90%, 0% 35%);
+        rotate: -90deg;
+      }
+
+      .accordion details[open] > summary::before {
+        rotate: 0deg;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .accordion summary::before {
+          transition: rotate 0.2s ease;
+        }
+      }
+
+      .accordion details::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      .accordion details:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .accordion details::details-content {
+          transition:
+            block-size 0.28s ease-in-out,
+            content-visibility 0.28s ease-in-out allow-discrete;
+        }
+      }
+
+      .faq-answer {
+        padding: 0 1.35rem 1.25rem 2.75rem;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--ink-gray);
+      }
+
+      /* REVEKEN & Founding Architect Dual Cards */
+      .dual-cards {
+        margin-top: 2.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 900px) {
+        .dual-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .reveken-card {
+        background-color: var(--bg-black);
+        color: var(--ink-white);
+        border: 1px solid var(--bg-black);
+        padding: 2.25rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.75rem;
+      }
+
+      .reveken-mark-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .reveken-crest-card-svg {
+        width: 52px;
+        height: 52px;
+        display: block;
+        overflow: visible;
+        color: var(--ink-white);
+      }
+
+      .reveken-wordmark-svg {
+        height: 22px;
+        width: auto;
+        display: block;
+        color: var(--ink-white);
+      }
+
+      .reveken-card p {
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: var(--ink-white-soft);
+      }
+
+      .ecosystem-pills {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--border-dark);
+        border-left: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 520px) {
+        .ecosystem-pills {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .ecosystem-cell {
+        border-right: 1px solid var(--border-dark);
+        border-bottom: 1px solid var(--border-dark);
+        padding: 0.8rem 0.9rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+
+      .ecosystem-cell strong {
+        display: block;
+        color: var(--ink-white);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ecosystem-cell span {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--ink-white-muted);
+      }
+
+      .architect-card {
+        background-color: var(--bg-white);
+        color: var(--ink-black);
+        border: 1px solid var(--ink-black);
+        padding: 2.25rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .architect-card h3 {
+        margin-top: 0.7rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink-black);
+      }
+
+      .architect-role {
+        margin-top: 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-gray);
+      }
+
+      .architect-card p {
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: var(--ink-gray);
+      }
+
+      .architect-note {
+        border-left: 2px solid var(--ink-black);
+        padding-left: 0.9rem;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: #404040;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .social-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .social-strip a {
+        color: var(--ink-black);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+
+      .social-strip a:hover {
+        color: var(--ink-gray);
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--bg-black);
+        color: var(--ink-white);
+        padding-block: 4rem 3rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-bottom: 2.75rem;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      @media (min-width: 820px) {
+        .footer-grid {
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        }
+      }
+
+      .footer-desc {
+        margin-top: 1rem;
+        max-width: 24rem;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--ink-white-soft);
+      }
+
+      .footer-cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      @media (min-width: 440px) {
+        .footer-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 640px) {
+        .footer-cols {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .footer-col h2 {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-white-muted);
+      }
+
+      .footer-col ul {
+        list-style: none;
+        margin-top: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .footer-col a {
+        font-size: 0.88rem;
+        color: var(--ink-white-soft);
+        text-decoration: none;
+      }
+
+      .footer-col a:hover {
+        color: var(--ink-white);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .footer-bottom {
+        padding-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-white-muted);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
     </style>
   </head>
   <body>
-    <!-- Header Section -->
-    <header class="header">
-      <div class="container">
-        <div class="header-content">
-          <img
-            src="KrakenByte2.png"
-            alt="KrakenByte Technologies Logo"
-            class="logo"
-          />
-          <h1>KrakenByte Technologies</h1>
-          <p>Innovating for a Better Tomorrow</p>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- STICKY MONOCHROME HEADER -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand-cluster">
+          <a
+            href="https://reveken.web.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brand-link"
+            aria-label="REVEKEN Official Website"
+          >
+            <!-- Approved REVEKEN Horizontal Lockup (#281 Crest + Wordmark) -->
+            <svg
+              class="brand-lockup-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-24 -34 933.21 168"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g transform="translate(-32.8826, -49.4088) scale(1.056978)">
+                <path
+                  d="M 104.20,85.50 Q 104.20,84.00 105.59,83.44 L 134.61,71.84 Q 136.00,71.28 136.87,70.06 L 139.13,66.90 Q 140.00,65.68 141.39,65.12 L 167.50,54.68 Q 168.89,54.12 168.28,55.49 L 157.53,79.54 Q 156.92,80.91 155.53,81.47 L 105.59,101.44 Q 104.20,102.00 104.20,100.50 Z"
+                />
+                <path
+                  d="M 95.80,100.50 Q 95.80,102.00 94.41,101.44 L 44.47,81.47 Q 43.08,80.91 42.47,79.54 L 31.72,55.49 Q 31.11,54.12 32.50,54.68 L 58.61,65.12 Q 60.00,65.68 60.87,66.90 L 63.13,70.06 Q 64.00,71.28 65.39,71.84 L 94.41,83.44 Q 95.80,84.00 95.80,85.50 Z"
+                />
+                <path
+                  d="M 104.20,113.50 Q 104.20,112.00 105.59,111.44 L 126.61,103.04 Q 128.00,102.48 128.91,101.29 L 131.09,98.47 Q 132.00,97.28 133.39,96.72 L 152.05,89.26 Q 153.44,88.70 152.83,90.07 L 142.95,112.17 Q 142.34,113.54 140.95,114.10 L 105.59,128.24 Q 104.20,128.80 104.20,127.30 Z"
+                />
+                <path
+                  d="M 95.80,127.30 Q 95.80,128.80 94.41,128.24 L 59.05,114.10 Q 57.66,113.54 57.05,112.17 L 47.17,90.07 Q 46.56,88.70 47.95,89.26 L 66.61,96.72 Q 68.00,97.28 68.91,98.47 L 71.09,101.29 Q 72.00,102.48 73.39,103.04 L 94.41,111.44 Q 95.80,112.00 95.80,113.50 Z"
+                />
+                <path
+                  d="M 104.20,140.50 Q 104.20,139.00 105.59,138.44 L 118.61,133.24 Q 120.00,132.68 120.96,131.53 L 123.04,129.03 Q 124.00,127.88 125.39,127.32 L 137.14,122.62 Q 138.53,122.07 137.92,123.44 L 128.92,143.59 Q 128.31,144.96 126.91,145.51 L 105.59,154.04 Q 104.20,154.60 104.20,153.10 Z"
+                />
+                <path
+                  d="M 95.80,153.10 Q 95.80,154.60 94.41,154.04 L 73.09,145.51 Q 71.69,144.96 71.08,143.59 L 62.08,123.44 Q 61.47,122.07 62.86,122.62 L 74.61,127.32 Q 76.00,127.88 76.96,129.03 L 79.04,131.53 Q 80.00,132.68 81.39,133.24 L 94.41,138.44 Q 95.80,139.00 95.80,140.50 Z"
+                />
+                <path
+                  d="M 99.70,34.07 Q 100.00,33.50 100.30,34.07 L 103.11,39.37 Q 103.42,39.94 103.21,40.56 L 102.90,41.48 Q 102.69,42.09 102.99,42.67 L 106.29,48.88 Q 106.59,49.45 107.22,49.63 L 108.16,49.89 Q 108.78,50.06 109.09,50.63 L 111.90,55.93 Q 112.20,56.50 111.88,57.07 L 100.32,77.43 Q 100.00,78.00 99.68,77.43 L 96.90,72.55 Q 96.58,71.98 96.79,71.36 L 97.08,70.49 Q 97.29,69.88 96.97,69.31 L 93.70,63.56 Q 93.38,63.00 92.75,62.86 L 91.85,62.66 Q 91.22,62.52 90.90,61.95 L 88.12,57.07 Q 87.80,56.50 88.10,55.93 Z"
+                />
+              </g>
+              <g transform="translate(193.63, 0)">
+                <g transform="translate(0.000,0)">
+                  <rect x="0" y="0" width="13.200" height="100.000" />
+                  <polygon
+                    points="0.000,0.000 41.185,0.000 43.645,0.028 45.512,0.111 47.200,0.250 48.775,0.444 50.264,0.693 51.683,0.997 53.040,1.355 54.340,1.768 55.586,2.234 56.780,2.754 57.924,3.326 59.019,3.951 60.063,4.627 61.059,5.355 62.004,6.133 62.899,6.961 63.744,7.839 64.538,8.766 65.280,9.742 65.970,10.766 66.607,11.839 67.191,12.960 67.721,14.132 68.197,15.353 68.617,16.628 68.983,17.958 69.293,19.349 69.547,20.809 69.745,22.353 69.887,24.008 69.972,25.839 70.000,28.250 69.972,30.661 69.887,32.492 69.745,34.147 69.547,35.691 69.293,37.151 68.983,38.542 68.617,39.872 68.197,41.147 67.721,42.368 67.191,43.540 66.607,44.661 65.970,45.734 65.280,46.758 64.538,47.734 63.744,48.661 62.899,49.539 62.004,50.367 61.059,51.145 60.063,51.873 59.019,52.549 57.924,53.174 56.780,53.746 55.586,54.266 54.340,54.732 53.040,55.145 51.683,55.503 50.264,55.807 48.775,56.056 47.200,56.250 45.512,56.389 43.645,56.472 41.185,56.500 6.600,56.500 6.600,44.620 41.185,44.620 42.368,44.603 43.345,44.551 44.252,44.466 45.114,44.346 45.941,44.193 46.737,44.005 47.504,43.785 48.244,43.531 48.959,43.244 49.648,42.926 50.311,42.575 50.947,42.193 51.558,41.780 52.141,41.336 52.697,40.863 53.225,40.361 53.725,39.829 54.195,39.270 54.636,38.683 55.047,38.069 55.427,37.429 55.775,36.762 56.092,36.069 56.377,35.351 56.629,34.606 56.849,33.834 57.035,33.034 57.188,32.202 57.307,31.335 57.392,30.422 57.443,29.440 57.460,28.250 57.443,27.060 57.392,26.078 57.307,25.165 57.188,24.298 57.035,23.466 56.849,22.666 56.629,21.894 56.377,21.149 56.092,20.431 55.775,19.738 55.427,19.071 55.047,18.431 54.636,17.817 54.195,17.230 53.725,16.671 53.225,16.139 52.697,15.637 52.141,15.164 51.558,14.720 50.947,14.307 50.311,13.925 49.648,13.574 48.959,13.256 48.244,12.969 47.504,12.715 46.737,12.495 45.941,12.307 45.114,12.154 44.252,12.034 43.345,11.949 42.368,11.897 41.185,11.880 0.000,11.880"
+                  />
+                  <polygon
+                    points="28.127,50.798 42.914,50.798 72.500,100.000 57.713,100.000"
+                  />
+                </g>
+                <g transform="translate(110.300,0)">
+                  <rect x="0" y="0" width="13.200" height="100.000" />
+                  <polygon
+                    points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                  />
+                  <polygon
+                    points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                  />
+                  <polygon
+                    points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                  />
+                </g>
+                <g transform="translate(199.700,0)">
+                  <polygon
+                    points="0.000,0.000 13.422,0.000 38.760,66.419 64.098,0.000 77.520,0.000 38.760,101.600"
+                  />
+                </g>
+                <g transform="translate(307.460,0)">
+                  <rect x="0" y="0" width="13.200" height="100.000" />
+                  <polygon
+                    points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                  />
+                  <polygon
+                    points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                  />
+                  <polygon
+                    points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                  />
+                </g>
+                <g transform="translate(408.620,0)">
+                  <rect x="0" y="0" width="13.200" height="100.000" />
+                  <polygon
+                    points="12.200,49.000 53.176,0.000 69.360,0.000 29.384,49.000 69.360,100.000 53.176,100.000"
+                  />
+                </g>
+                <g transform="translate(514.940,0)">
+                  <rect x="0" y="0" width="13.200" height="100.000" />
+                  <polygon
+                    points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                  />
+                  <polygon
+                    points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                  />
+                  <polygon
+                    points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                  />
+                </g>
+                <g transform="translate(616.100,0)">
+                  <polygon
+                    points="0.000,100.000 0.000,-1.600 62.280,68.177 62.280,0.000 75.480,0.000 75.480,101.600 13.200,31.823 13.200,100.000"
+                  />
+                </g>
+              </g>
+            </svg>
+          </a>
+          <span class="brand-slash" aria-hidden="true">/</span>
+          <span class="product-tag">MyCUETBus</span>
         </div>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#install-guide">Install FAQ</a></li>
+            <li><a href="#architect">REVEKEN</a></li>
+            <li><a href="#architect">Architect</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <div class="container">
-        <!-- App Showcase -->
-        <section class="app-showcase">
-          <img src="icon.png" alt="MyCUETBus App Icon" class="app-icon" />
-          <h2 class="app-title">MyCUETBus</h2>
-          <p class="app-description">
-            The official CUET bus tracking app that helps students track
-            university buses in real-time, share locations, and stay updated
-            with schedules and notices.
-          </p>
-        </section>
+    <main id="main-content">
+      <!-- HERO MONOLITH -->
+      <section class="hero-monolith" id="download">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="mono-eyebrow" style="color: #a3a3a3">
+                A REVEKEN Systems Product &middot; CUET Campus Mobility
+              </p>
+              <h1 class="hero-title">
+                MyCUETBus. Real-time campus transit, engineered.
+              </h1>
+              <p class="hero-desc">
+                The official Chittagong University of Engineering &amp;
+                Technology (CUET) real-time fleet tracking application. Built by
+                REVEKEN Systems with ESP32/NEO-6M hardware telemetry, MQTT cloud
+                ingestion, and Mapbox live routing for students and drivers.
+              </p>
 
-        <!-- Features Section -->
-        <section class="features">
-          <div class="feature-card">
-            <div class="feature-icon">🚌</div>
-            <h3 class="feature-title">Real-time Tracking</h3>
-            <p class="feature-description">
-              Track CUET buses in real-time and never miss your ride again
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">📍</div>
-            <h3 class="feature-title">Location Sharing</h3>
-            <p class="feature-description">
-              Share and view bus locations with fellow students
-            </p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">📢</div>
-            <h3 class="feature-title">Notices & Updates</h3>
-            <p class="feature-description">
-              Stay updated with important notices and schedule changes
-            </p>
-          </div>
-        </section>
+              <div class="hero-actions">
+                <a
+                  href="https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v5.0.0/MyCUETBusV5.apk"
+                  class="btn-primary"
+                  download
+                  onclick="handleDownload(this)"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="m7 11 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                  <span data-dl-label>Download APK (<span data-version-badge>v5.0.0</span>)</span>
+                </a>
+                <a href="#install-guide" class="btn-outline">
+                  <span>Install Guide</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </a>
+              </div>
 
-        <!-- Download Section -->
-        <section class="download-section">
-          <h2 class="download-title">Download MyCUETBus App</h2>
-          <p class="download-subtitle">
-            Get the latest version for Android devices
-          </p>
-
-          <a
-            href="https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v5.0.0/MyCUETBusV5.apk"
-            class="download-button"
-            id="downloadBtn"
-            download
-            onclick="handleDownload(this)"
-            aria-label="Download MyCUETBus APK file"
-          >
-            <i class="fas fa-download"></i>
-            <span class="btn-text">Download APK</span>
-            <span class="loading">
-              <div class="spinner"></div>
-              Downloading...
-            </span>
-          </a>
-
-          <div class="download-info">
-            <p>
-              <strong>Version:</strong> 5.0.0 | <strong>Size:</strong> ~112 MB |
-              <strong>Requires:</strong> Android 6.0+
-            </p>
-          </div>
-        </section>
-        <!-- Developer Info Section -->
-        <section class="developer-section" aria-label="Developer Information">
-          <div class="developer-section-left">
-            <div class="developer-avatar" aria-hidden="true">
-              <i class="fas fa-code"></i>
+              <p class="release-meta">
+                <strong>Release <span data-version-badge>v5.0.0</span></strong>
+                &middot; ~112 MB &middot; Android 6.0+ (API 23+) &middot; Direct
+                Signed Release Build
+              </p>
             </div>
-            <div class="developer-meta">
-              <h3>Md. Rifat Hossain</h3>
-              <span class="developer-role">
-                <i class="fas fa-laptop-code"></i>
-                Developer &amp; Maintainer — MyCUETBus
-              </span>
-            </div>
+
+            <!-- Monochrome Blueprint Specimen Plate -->
+            <figure class="specimen-plate">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+
+              <div class="plate-top">
+                <span>RELEASE // <span data-version-badge>V5.0.0</span></span>
+                <span class="plate-live">
+                  <span class="plate-dot" aria-hidden="true"></span>
+                  <span>ONLINE TELEMETRY</span>
+                </span>
+              </div>
+
+              <div class="plate-body">
+                <div class="specimen-icon-frame">
+                  <img
+                    src="icon.png"
+                    alt="MyCUETBus Official Android App Icon"
+                    width="762"
+                    height="707"
+                    fetchpriority="high"
+                    class="specimen-icon"
+                  />
+                </div>
+                <figcaption class="plate-app-name">MyCUETBus Mobile</figcaption>
+                <div class="plate-app-sub">
+                  cuet fleet &middot; mapbox &middot; esp32 mqtt
+                </div>
+              </div>
+
+              <div class="plate-bottom">
+                <div class="plate-crest-wrap">
+                  <!-- M6-LOCKED Rigged #281 Boundless Wings Crest -->
+                  <svg
+                    class="plate-crest-svg rvk-crest rvk-motion-m6"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 200 200"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <g transform="translate(0, 5.95)">
+                      <path
+                        class="bw-part w-tr"
+                        d="M 104.20,85.50 Q 104.20,84.00 105.59,83.44 L 134.61,71.84 Q 136.00,71.28 136.87,70.06 L 139.13,66.90 Q 140.00,65.68 141.39,65.12 L 167.50,54.68 Q 168.89,54.12 168.28,55.49 L 157.53,79.54 Q 156.92,80.91 155.53,81.47 L 105.59,101.44 Q 104.20,102.00 104.20,100.50 Z"
+                      />
+                      <path
+                        class="bw-part w-tl"
+                        d="M 95.80,100.50 Q 95.80,102.00 94.41,101.44 L 44.47,81.47 Q 43.08,80.91 42.47,79.54 L 31.72,55.49 Q 31.11,54.12 32.50,54.68 L 58.61,65.12 Q 60.00,65.68 60.87,66.90 L 63.13,70.06 Q 64.00,71.28 65.39,71.84 L 94.41,83.44 Q 95.80,84.00 95.80,85.50 Z"
+                      />
+                      <path
+                        class="bw-part w-mr"
+                        d="M 104.20,113.50 Q 104.20,112.00 105.59,111.44 L 126.61,103.04 Q 128.00,102.48 128.91,101.29 L 131.09,98.47 Q 132.00,97.28 133.39,96.72 L 152.05,89.26 Q 153.44,88.70 152.83,90.07 L 142.95,112.17 Q 142.34,113.54 140.95,114.10 L 105.59,128.24 Q 104.20,128.80 104.20,127.30 Z"
+                      />
+                      <path
+                        class="bw-part w-ml"
+                        d="M 95.80,127.30 Q 95.80,128.80 94.41,128.24 L 59.05,114.10 Q 57.66,113.54 57.05,112.17 L 47.17,90.07 Q 46.56,88.70 47.95,89.26 L 66.61,96.72 Q 68.00,97.28 68.91,98.47 L 71.09,101.29 Q 72.00,102.48 73.39,103.04 L 94.41,111.44 Q 95.80,112.00 95.80,113.50 Z"
+                      />
+                      <path
+                        class="bw-part w-lr"
+                        d="M 104.20,140.50 Q 104.20,139.00 105.59,138.44 L 118.61,133.24 Q 120.00,132.68 120.96,131.53 L 123.04,129.03 Q 124.00,127.88 125.39,127.32 L 137.14,122.62 Q 138.53,122.07 137.92,123.44 L 128.92,143.59 Q 128.31,144.96 126.91,145.51 L 105.59,154.04 Q 104.20,154.60 104.20,153.10 Z"
+                      />
+                      <path
+                        class="bw-part w-ll"
+                        d="M 95.80,153.10 Q 95.80,154.60 94.41,154.04 L 73.09,145.51 Q 71.69,144.96 71.08,143.59 L 62.08,123.44 Q 61.47,122.07 62.86,122.62 L 74.61,127.32 Q 76.00,127.88 76.96,129.03 L 79.04,131.53 Q 80.00,132.68 81.39,133.24 L 94.41,138.44 Q 95.80,139.00 95.80,140.50 Z"
+                      />
+                      <path
+                        class="bw-part w-crown"
+                        d="M 99.70,34.07 Q 100.00,33.50 100.30,34.07 L 103.11,39.37 Q 103.42,39.94 103.21,40.56 L 102.90,41.48 Q 102.69,42.09 102.99,42.67 L 106.29,48.88 Q 106.59,49.45 107.22,49.63 L 108.16,49.89 Q 108.78,50.06 109.09,50.63 L 111.90,55.93 Q 112.20,56.50 111.88,57.07 L 100.32,77.43 Q 100.00,78.00 99.68,77.43 L 96.90,72.55 Q 96.58,71.98 96.79,71.36 L 97.08,70.49 Q 97.29,69.88 96.97,69.31 L 93.70,63.56 Q 93.38,63.00 92.75,62.86 L 91.85,62.66 Q 91.22,62.52 90.90,61.95 L 88.12,57.07 Q 87.80,56.50 88.10,55.93 Z"
+                      />
+                    </g>
+                  </svg>
+                  <div class="plate-sig">
+                    <strong>REVEKEN SYSTEMS</strong>
+                    <span>IoT &amp; Mobility</span>
+                  </div>
+                </div>
+                <span class="plate-sig" style="text-align: right">
+                  <strong>21.801&deg;</strong>
+                  <span>Build Verified</span>
+                </span>
+              </div>
+            </figure>
           </div>
 
-          <div class="developer-divider"></div>
+          <!-- Telemetry Spec Strip -->
+          <div class="telemetry-bar" aria-label="Platform Telemetry Specifications">
+            <div class="telemetry-cell">
+              <div class="telemetry-value">834+</div>
+              <div class="telemetry-label">Verified CUET Users</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-value">&lt; 2.0s</div>
+              <div class="telemetry-label">Live GPS Latency</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-value">-60% ABI</div>
+              <div class="telemetry-label">Binary Optimization</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-value">ESP32 + MQTT</div>
+              <div class="telemetry-label">Hardware Telemetry</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div class="developer-support">
-            <h4>
-              <i class="fas fa-headset"></i> Support &amp; Issue Reporting
-            </h4>
-            <p>
-              Encountered a bug, error, or any account-related issue? Feel free
-              to reach out directly — I'll look into it and resolve it as soon
-              as possible, Insha'Allah.
-            </p>
+      <!-- 01 / SYSTEM CAPABILITIES & ARCHITECTURE -->
+      <section class="band-white" id="architecture">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="mono-eyebrow" style="color: var(--ink-gray)">
+                01 / System Architecture
+              </p>
+              <h2 class="section-title">
+                Hardware-to-mobile transit telemetry.
+              </h2>
+            </div>
             <a
-              href="mailto:rifat8851@gmail.com"
-              class="support-email-btn"
-              aria-label="Send support email to Md. Rifat Hossain"
+              href="https://reveken.web.app/products"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="section-link"
             >
-              <i class="fas fa-envelope"></i>
-              rifat8851@gmail.com
+              <span>REVEKEN Systems Catalog</span>
+              <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
-        </section>
-      </div>
+
+          <div class="cards-container">
+            <div class="swiss-grid">
+              <article class="swiss-card">
+                <div class="card-top-row">
+                  <span class="card-index">SYS // 01</span>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                  </svg>
+                </div>
+                <h3>Real-Time Fleet Tracking</h3>
+                <p>
+                  Monitor active university buses along the Chittagong&ndash;CUET
+                  corridor with live Mapbox GL vectors and sub-2-second coordinate
+                  refreshes so students never miss a shuttle.
+                </p>
+                <div class="card-spec">Mapbox GL &middot; &lt; 2s Update Loop</div>
+              </article>
+
+              <article class="swiss-card">
+                <div class="card-top-row">
+                  <span class="card-index">SYS // 02</span>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                </div>
+                <h3>Driver &amp; Student Telemetry</h3>
+                <p>
+                  Dual-layer location sharing supports both dedicated in-bus
+                  hardware units and authorized driver/student live broadcast
+                  sessions with persistent background uptime.
+                </p>
+                <div class="card-spec">
+                  Background Broadcast &middot; Auth Verified
+                </div>
+              </article>
+
+              <article class="swiss-card">
+                <div class="card-top-row">
+                  <span class="card-index">SYS // 03</span>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="4" width="16" height="16" />
+                    <path d="M8 9h8M8 13h8M8 17h5" />
+                  </svg>
+                </div>
+                <h3>Schedules &amp; Campus Notices</h3>
+                <p>
+                  Instant operational dispatches, route timing updates, and
+                  academic-day schedule shifts pushed directly to students and
+                  faculty in one unified feed.
+                </p>
+                <div class="card-spec">
+                  Real-Time Notices &middot; Zero Bloat UI
+                </div>
+              </article>
+
+              <article class="swiss-card">
+                <div class="card-top-row">
+                  <span class="card-index">SYS // 04</span>
+                  <svg
+                    class="card-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="7" width="7" height="10" />
+                    <rect x="14" y="7" width="7" height="10" />
+                    <path d="M10 12h4" />
+                  </svg>
+                </div>
+                <h3>IoT Bridge &amp; 60% Compact Binary</h3>
+                <p>
+                  Backed by an ESP32/NEO-6M GPS hardware stream ingested through
+                  a Node.js MQTT pipeline, paired with native Android ABI
+                  splitting that cut APK footprint by 60%.
+                </p>
+                <div class="card-spec">
+                  React Native &middot; Expo &middot; Node MQTT
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="pipeline-wrap">
+            <p class="pipeline-label">End-to-End Telemetry Signal Flow</p>
+            <div class="pipeline-grid">
+              <div class="pipeline-node">
+                <span class="pipeline-step">01 // HARDWARE</span>
+                <strong>ESP32 + NEO-6M GPS</strong>
+                <span>Continuous coordinates sampled inside campus fleet</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-step">02 // INGESTION</span>
+                <strong>Node.js MQTT Bridge</strong>
+                <span>Low-overhead packet broker to cloud synchronization</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-step">03 // CLOUD STATE</span>
+                <strong>Firebase Realtime DB</strong>
+                <span>Sub-2-second coordinate fan-out + /version.json</span>
+              </div>
+              <div class="pipeline-node">
+                <span class="pipeline-step">04 // MOBILE CLIENT</span>
+                <strong>Android Mapbox App</strong>
+                <span>834+ verified CUET riders &amp; campus drivers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / DIRECT INSTALLATION GUIDE & FAQ -->
+      <section class="band-subtle" id="install-guide">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="mono-eyebrow" style="color: var(--ink-gray)">
+                02 / Android Release Distribution
+              </p>
+              <h2 class="section-title">
+                Three-step direct installation.
+              </h2>
+            </div>
+            <a href="version.json" class="section-link">
+              <span>Live Manifest (/version.json)</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <div class="install-steps">
+            <div class="install-step">
+              <div class="step-num">STEP // 01</div>
+              <h3>Download Official APK</h3>
+              <p>
+                Tap the primary download button to pull
+                <code>MyCUETBusV5.apk</code> directly from the verified GitHub
+                Release channel (~112 MB, Android 6.0+).
+              </p>
+            </div>
+            <div class="install-step">
+              <div class="step-num">STEP // 02</div>
+              <h3>Allow Browser Package Install</h3>
+              <p>
+                When prompted by Android, select
+                <strong>Settings &rarr; Allow from this source</strong> once so
+                your browser can install direct university release builds.
+              </p>
+            </div>
+            <div class="install-step">
+              <div class="step-num">STEP // 03</div>
+              <h3>Sign In &amp; Track Live Buses</h3>
+              <p>
+                Open MyCUETBus, authenticate with your CUET student credentials,
+                and view live bus telemetry and schedules immediately.
+              </p>
+            </div>
+          </div>
+
+          <div class="download-strip">
+            <div class="download-strip-info">
+              <div class="download-strip-title">
+                MyCUETBus Android Package (<span data-version-badge>v5.0.0</span>)
+              </div>
+              <p class="download-strip-sub">
+                Direct distribution via GitHub Releases &middot; Requires
+                Android 6.0 (API 23) or higher
+              </p>
+            </div>
+            <div class="download-strip-actions">
+              <a
+                href="https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v5.0.0/MyCUETBusV5.apk"
+                class="btn-mono-dark"
+                download
+                onclick="handleDownload(this)"
+              >
+                <span data-dl-label>Download APK (<span data-version-badge>v5.0.0</span>)</span>
+              </a>
+              <a
+                href="https://github.com/RifatHossaiN47/MyCUETBus"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-mono-light"
+              >
+                <span>GitHub Source &#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="faq-wrap">
+            <p class="faq-heading" id="faq-heading">
+              Installation &amp; Runtime FAQ
+            </p>
+            <section class="accordion" aria-labelledby="faq-heading">
+              <details>
+                <summary>
+                  Why does Android ask for "Install unknown apps" permission?
+                </summary>
+                <div class="faq-answer">
+                  MyCUETBus is distributed directly through official REVEKEN
+                  GitHub Releases instead of a third-party app store so new
+                  semester routes and patches reach CUET students immediately
+                  without store review delays. Enabling the toggle once for your
+                  browser allows the signed APK to install cleanly.
+                </div>
+              </details>
+              <details>
+                <summary>
+                  How does MyCUETBus check for future app updates automatically?
+                </summary>
+                <div class="faq-answer">
+                  On launch, the mobile client queries
+                  <code>https://mycuetbus.web.app/version.json</code> (served
+                  with strict no-cache headers). Whenever a newer release is
+                  published, the app automatically directs you back to this
+                  portal to fetch the updated APK.
+                </div>
+              </details>
+              <details>
+                <summary>
+                  Who can see live locations when using the app?
+                </summary>
+                <div class="faq-answer">
+                  Student location reads are read-only by default. Active
+                  location broadcasting runs only when an authorized bus
+                  tracker or driver/student telemetry session is explicitly
+                  started inside the app.
+                </div>
+              </details>
+              <details>
+                <summary>
+                  Found a bug, login issue, or wrong bus route timing?
+                </summary>
+                <div class="faq-answer">
+                  Reach Founding Architect Md. Rifat Hossen directly via email at
+                  <a href="mailto:rifat8851@gmail.com">rifat8851@gmail.com</a>
+                  or connect through his portfolio at
+                  <a
+                    href="https://rifathossen47.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >rifathossen47.web.app</a
+                  >.
+                </div>
+              </details>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / REVEKEN & FOUNDING ARCHITECT -->
+      <section class="band-white" id="architect">
+        <div class="wrap">
+          <div class="section-header">
+            <div>
+              <p class="mono-eyebrow" style="color: var(--ink-gray)">
+                03 / Publisher &amp; Founding Architect
+              </p>
+              <h2 class="section-title">
+                Engineered under REVEKEN Systems.
+              </h2>
+            </div>
+            <a
+              href="https://rifathossen47.web.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="section-link"
+            >
+              <span>Architect Portfolio</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <div class="dual-cards">
+            <!-- Card A: REVEKEN Corporate Monolith -->
+            <article class="reveken-card">
+              <div>
+                <p class="mono-eyebrow" style="color: var(--ink-white-muted)">
+                  Official Publisher &middot; Systems &amp; Applied AI
+                </p>
+
+                <div class="reveken-mark-row" style="margin-top: 1.15rem">
+                  <svg
+                    class="reveken-crest-card-svg rvk-crest rvk-motion-m6"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 200 200"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <g transform="translate(0, 5.95)">
+                      <path
+                        class="bw-part w-tr"
+                        d="M 104.20,85.50 Q 104.20,84.00 105.59,83.44 L 134.61,71.84 Q 136.00,71.28 136.87,70.06 L 139.13,66.90 Q 140.00,65.68 141.39,65.12 L 167.50,54.68 Q 168.89,54.12 168.28,55.49 L 157.53,79.54 Q 156.92,80.91 155.53,81.47 L 105.59,101.44 Q 104.20,102.00 104.20,100.50 Z"
+                      />
+                      <path
+                        class="bw-part w-tl"
+                        d="M 95.80,100.50 Q 95.80,102.00 94.41,101.44 L 44.47,81.47 Q 43.08,80.91 42.47,79.54 L 31.72,55.49 Q 31.11,54.12 32.50,54.68 L 58.61,65.12 Q 60.00,65.68 60.87,66.90 L 63.13,70.06 Q 64.00,71.28 65.39,71.84 L 94.41,83.44 Q 95.80,84.00 95.80,85.50 Z"
+                      />
+                      <path
+                        class="bw-part w-mr"
+                        d="M 104.20,113.50 Q 104.20,112.00 105.59,111.44 L 126.61,103.04 Q 128.00,102.48 128.91,101.29 L 131.09,98.47 Q 132.00,97.28 133.39,96.72 L 152.05,89.26 Q 153.44,88.70 152.83,90.07 L 142.95,112.17 Q 142.34,113.54 140.95,114.10 L 105.59,128.24 Q 104.20,128.80 104.20,127.30 Z"
+                      />
+                      <path
+                        class="bw-part w-ml"
+                        d="M 95.80,127.30 Q 95.80,128.80 94.41,128.24 L 59.05,114.10 Q 57.66,113.54 57.05,112.17 L 47.17,90.07 Q 46.56,88.70 47.95,89.26 L 66.61,96.72 Q 68.00,97.28 68.91,98.47 L 71.09,101.29 Q 72.00,102.48 73.39,103.04 L 94.41,111.44 Q 95.80,112.00 95.80,113.50 Z"
+                      />
+                      <path
+                        class="bw-part w-lr"
+                        d="M 104.20,140.50 Q 104.20,139.00 105.59,138.44 L 118.61,133.24 Q 120.00,132.68 120.96,131.53 L 123.04,129.03 Q 124.00,127.88 125.39,127.32 L 137.14,122.62 Q 138.53,122.07 137.92,123.44 L 128.92,143.59 Q 128.31,144.96 126.91,145.51 L 105.59,154.04 Q 104.20,154.60 104.20,153.10 Z"
+                      />
+                      <path
+                        class="bw-part w-ll"
+                        d="M 95.80,153.10 Q 95.80,154.60 94.41,154.04 L 73.09,145.51 Q 71.69,144.96 71.08,143.59 L 62.08,123.44 Q 61.47,122.07 62.86,122.62 L 74.61,127.32 Q 76.00,127.88 76.96,129.03 L 79.04,131.53 Q 80.00,132.68 81.39,133.24 L 94.41,138.44 Q 95.80,139.00 95.80,140.50 Z"
+                      />
+                      <path
+                        class="bw-part w-crown"
+                        d="M 99.70,34.07 Q 100.00,33.50 100.30,34.07 L 103.11,39.37 Q 103.42,39.94 103.21,40.56 L 102.90,41.48 Q 102.69,42.09 102.99,42.67 L 106.29,48.88 Q 106.59,49.45 107.22,49.63 L 108.16,49.89 Q 108.78,50.06 109.09,50.63 L 111.90,55.93 Q 112.20,56.50 111.88,57.07 L 100.32,77.43 Q 100.00,78.00 99.68,77.43 L 96.90,72.55 Q 96.58,71.98 96.79,71.36 L 97.08,70.49 Q 97.29,69.88 96.97,69.31 L 93.70,63.56 Q 93.38,63.00 92.75,62.86 L 91.85,62.66 Q 91.22,62.52 90.90,61.95 L 88.12,57.07 Q 87.80,56.50 88.10,55.93 Z"
+                      />
+                    </g>
+                  </svg>
+
+                  <svg
+                    class="reveken-wordmark-svg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-4 -4 699.580 108"
+                    fill="currentColor"
+                    aria-label="REVEKEN"
+                    role="img"
+                    focusable="false"
+                  >
+                    <g transform="translate(0.000,0)">
+                      <rect x="0" y="0" width="13.200" height="100.000" />
+                      <polygon
+                        points="0.000,0.000 41.185,0.000 43.645,0.028 45.512,0.111 47.200,0.250 48.775,0.444 50.264,0.693 51.683,0.997 53.040,1.355 54.340,1.768 55.586,2.234 56.780,2.754 57.924,3.326 59.019,3.951 60.063,4.627 61.059,5.355 62.004,6.133 62.899,6.961 63.744,7.839 64.538,8.766 65.280,9.742 65.970,10.766 66.607,11.839 67.191,12.960 67.721,14.132 68.197,15.353 68.617,16.628 68.983,17.958 69.293,19.349 69.547,20.809 69.745,22.353 69.887,24.008 69.972,25.839 70.000,28.250 69.972,30.661 69.887,32.492 69.745,34.147 69.547,35.691 69.293,37.151 68.983,38.542 68.617,39.872 68.197,41.147 67.721,42.368 67.191,43.540 66.607,44.661 65.970,45.734 65.280,46.758 64.538,47.734 63.744,48.661 62.899,49.539 62.004,50.367 61.059,51.145 60.063,51.873 59.019,52.549 57.924,53.174 56.780,53.746 55.586,54.266 54.340,54.732 53.040,55.145 51.683,55.503 50.264,55.807 48.775,56.056 47.200,56.250 45.512,56.389 43.645,56.472 41.185,56.500 6.600,56.500 6.600,44.620 41.185,44.620 42.368,44.603 43.345,44.551 44.252,44.466 45.114,44.346 45.941,44.193 46.737,44.005 47.504,43.785 48.244,43.531 48.959,43.244 49.648,42.926 50.311,42.575 50.947,42.193 51.558,41.780 52.141,41.336 52.697,40.863 53.225,40.361 53.725,39.829 54.195,39.270 54.636,38.683 55.047,38.069 55.427,37.429 55.775,36.762 56.092,36.069 56.377,35.351 56.629,34.606 56.849,33.834 57.035,33.034 57.188,32.202 57.307,31.335 57.392,30.422 57.443,29.440 57.460,28.250 57.443,27.060 57.392,26.078 57.307,25.165 57.188,24.298 57.035,23.466 56.849,22.666 56.629,21.894 56.377,21.149 56.092,20.431 55.775,19.738 55.427,19.071 55.047,18.431 54.636,17.817 54.195,17.230 53.725,16.671 53.225,16.139 52.697,15.637 52.141,15.164 51.558,14.720 50.947,14.307 50.311,13.925 49.648,13.574 48.959,13.256 48.244,12.969 47.504,12.715 46.737,12.495 45.941,12.307 45.114,12.154 44.252,12.034 43.345,11.949 42.368,11.897 41.185,11.880 0.000,11.880"
+                      />
+                      <polygon
+                        points="28.127,50.798 42.914,50.798 72.500,100.000 57.713,100.000"
+                      />
+                    </g>
+                    <g transform="translate(110.300,0)">
+                      <rect x="0" y="0" width="13.200" height="100.000" />
+                      <polygon
+                        points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                      />
+                      <polygon
+                        points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                      />
+                      <polygon
+                        points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                      />
+                    </g>
+                    <g transform="translate(199.700,0)">
+                      <polygon
+                        points="0.000,0.000 13.422,0.000 38.760,66.419 64.098,0.000 77.520,0.000 38.760,101.600"
+                      />
+                    </g>
+                    <g transform="translate(307.460,0)">
+                      <rect x="0" y="0" width="13.200" height="100.000" />
+                      <polygon
+                        points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                      />
+                      <polygon
+                        points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                      />
+                      <polygon
+                        points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                      />
+                    </g>
+                    <g transform="translate(408.620,0)">
+                      <rect x="0" y="0" width="13.200" height="100.000" />
+                      <polygon
+                        points="12.200,49.000 53.176,0.000 69.360,0.000 29.384,49.000 69.360,100.000 53.176,100.000"
+                      />
+                    </g>
+                    <g transform="translate(514.940,0)">
+                      <rect x="0" y="0" width="13.200" height="100.000" />
+                      <polygon
+                        points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                      />
+                      <polygon
+                        points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                      />
+                      <polygon
+                        points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                      />
+                    </g>
+                    <g transform="translate(616.100,0)">
+                      <polygon
+                        points="0.000,100.000 0.000,-1.600 62.280,68.177 62.280,0.000 75.480,0.000 75.480,101.600 13.200,31.823 13.200,100.000"
+                      />
+                    </g>
+                  </svg>
+                </div>
+
+                <p style="margin-top: 1.25rem">
+                  Engineering enduring software platforms, applied AI systems,
+                  and scalable technology designed from first principles for
+                  multi-decade durability.
+                </p>
+              </div>
+
+              <div class="ecosystem-pills">
+                <div class="ecosystem-cell">
+                  <strong>Shonkolpo</strong>
+                  <span>Exam Prep OS &middot; shonkolpo.web.app</span>
+                </div>
+                <div class="ecosystem-cell">
+                  <strong>Biddankur</strong>
+                  <span>Class 8&ndash;12 EdTech &middot; biddankur.web.app</span>
+                </div>
+                <div class="ecosystem-cell">
+                  <strong>CXR-Sentinel</strong>
+                  <span>Clinical AI Triage &middot; REVEKEN Labs</span>
+                </div>
+                <div class="ecosystem-cell">
+                  <strong>MyCUETBus</strong>
+                  <span>Fleet IoT &middot; mycuetbus.web.app</span>
+                </div>
+              </div>
+
+              <div class="contact-actions">
+                <a
+                  href="https://reveken.web.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  <span>Visit reveken.web.app &#8599;</span>
+                </a>
+                <a
+                  href="https://github.com/reveken-hq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >
+                  <span>GitHub HQ &#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card B: Founding Architect -->
+            <article class="architect-card">
+              <div>
+                <p class="mono-eyebrow" style="color: var(--ink-gray)">
+                  Founding Architect &amp; MyCUETBus Maintainer
+                </p>
+                <h3>Md. Rifat Hossen</h3>
+                <div class="architect-role">
+                  B.Sc. in CSE (CUET) &middot; Applied AI &amp; Systems Engineer
+                </div>
+
+                <p style="margin-top: 1.1rem">
+                  Creator of MyCUETBus and Founding Architect of REVEKEN.
+                  Encountered a bug, login problem, or campus route update?
+                  Reach out directly&mdash;every report is reviewed personally to
+                  keep CUET campus transit reliable.
+                </p>
+
+                <p class="architect-note" style="margin-top: 1rem">
+                  Prior independent academic work: co-author of 6 peer-reviewed
+                  papers in Springer Nature and IEEE at Chittagong University of
+                  Engineering &amp; Technology (CUET).
+                </p>
+              </div>
+
+              <div>
+                <div class="contact-actions">
+                  <a
+                    href="https://rifathossen47.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-mono-dark"
+                  >
+                    <span>Portfolio &middot; rifathossen47.web.app &#8599;</span>
+                  </a>
+                  <a href="mailto:rifat8851@gmail.com" class="btn-mono-light">
+                    <span>rifat8851@gmail.com</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-mono-light"
+                    onclick="copyEmail('rifat8851@gmail.com', this)"
+                  >
+                    <span>Copy Email</span>
+                  </button>
+                </div>
+                <span
+                  id="copyStatus"
+                  class="sr-only"
+                  aria-live="polite"
+                ></span>
+
+                <div class="social-strip" style="margin-top: 1.35rem">
+                  <a
+                    href="https://github.com/RifatHossaiN47"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >GitHub</a
+                  >
+                  <a
+                    href="https://www.linkedin.com/in/rifathossain47/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >LinkedIn</a
+                  >
+                  <a
+                    href="https://www.facebook.com/rifathossain4777/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Facebook</a
+                  >
+                  <a href="mailto:revekenhq@gmail.com">revekenhq@gmail.com</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <h3>Connect with the Developer</h3>
-          <div class="social-icons">
+    <!-- MONOCHROME FOOTER -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
             <a
-              href="https://www.facebook.com/rifathossain4777/"
+              href="https://reveken.web.app/"
               target="_blank"
-              rel="noopener"
-              aria-label="Facebook Profile"
+              rel="noopener noreferrer"
+              class="brand-link"
+              aria-label="REVEKEN Home"
             >
-              <i class="fab fa-facebook-f"></i>
+              <svg
+                class="brand-lockup-svg"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-24 -34 933.21 168"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <g transform="translate(-32.8826, -49.4088) scale(1.056978)">
+                  <path
+                    d="M 104.20,85.50 Q 104.20,84.00 105.59,83.44 L 134.61,71.84 Q 136.00,71.28 136.87,70.06 L 139.13,66.90 Q 140.00,65.68 141.39,65.12 L 167.50,54.68 Q 168.89,54.12 168.28,55.49 L 157.53,79.54 Q 156.92,80.91 155.53,81.47 L 105.59,101.44 Q 104.20,102.00 104.20,100.50 Z"
+                  />
+                  <path
+                    d="M 95.80,100.50 Q 95.80,102.00 94.41,101.44 L 44.47,81.47 Q 43.08,80.91 42.47,79.54 L 31.72,55.49 Q 31.11,54.12 32.50,54.68 L 58.61,65.12 Q 60.00,65.68 60.87,66.90 L 63.13,70.06 Q 64.00,71.28 65.39,71.84 L 94.41,83.44 Q 95.80,84.00 95.80,85.50 Z"
+                  />
+                  <path
+                    d="M 104.20,113.50 Q 104.20,112.00 105.59,111.44 L 126.61,103.04 Q 128.00,102.48 128.91,101.29 L 131.09,98.47 Q 132.00,97.28 133.39,96.72 L 152.05,89.26 Q 153.44,88.70 152.83,90.07 L 142.95,112.17 Q 142.34,113.54 140.95,114.10 L 105.59,128.24 Q 104.20,128.80 104.20,127.30 Z"
+                  />
+                  <path
+                    d="M 95.80,127.30 Q 95.80,128.80 94.41,128.24 L 59.05,114.10 Q 57.66,113.54 57.05,112.17 L 47.17,90.07 Q 46.56,88.70 47.95,89.26 L 66.61,96.72 Q 68.00,97.28 68.91,98.47 L 71.09,101.29 Q 72.00,102.48 73.39,103.04 L 94.41,111.44 Q 95.80,112.00 95.80,113.50 Z"
+                  />
+                  <path
+                    d="M 104.20,140.50 Q 104.20,139.00 105.59,138.44 L 118.61,133.24 Q 120.00,132.68 120.96,131.53 L 123.04,129.03 Q 124.00,127.88 125.39,127.32 L 137.14,122.62 Q 138.53,122.07 137.92,123.44 L 128.92,143.59 Q 128.31,144.96 126.91,145.51 L 105.59,154.04 Q 104.20,154.60 104.20,153.10 Z"
+                  />
+                  <path
+                    d="M 95.80,153.10 Q 95.80,154.60 94.41,154.04 L 73.09,145.51 Q 71.69,144.96 71.08,143.59 L 62.08,123.44 Q 61.47,122.07 62.86,122.62 L 74.61,127.32 Q 76.00,127.88 76.96,129.03 L 79.04,131.53 Q 80.00,132.68 81.39,133.24 L 94.41,138.44 Q 95.80,139.00 95.80,140.50 Z"
+                  />
+                  <path
+                    d="M 99.70,34.07 Q 100.00,33.50 100.30,34.07 L 103.11,39.37 Q 103.42,39.94 103.21,40.56 L 102.90,41.48 Q 102.69,42.09 102.99,42.67 L 106.29,48.88 Q 106.59,49.45 107.22,49.63 L 108.16,49.89 Q 108.78,50.06 109.09,50.63 L 111.90,55.93 Q 112.20,56.50 111.88,57.07 L 100.32,77.43 Q 100.00,78.00 99.68,77.43 L 96.90,72.55 Q 96.58,71.98 96.79,71.36 L 97.08,70.49 Q 97.29,69.88 96.97,69.31 L 93.70,63.56 Q 93.38,63.00 92.75,62.86 L 91.85,62.66 Q 91.22,62.52 90.90,61.95 L 88.12,57.07 Q 87.80,56.50 88.10,55.93 Z"
+                  />
+                </g>
+                <g transform="translate(193.63, 0)">
+                  <g transform="translate(0.000,0)">
+                    <rect x="0" y="0" width="13.200" height="100.000" />
+                    <polygon
+                      points="0.000,0.000 41.185,0.000 43.645,0.028 45.512,0.111 47.200,0.250 48.775,0.444 50.264,0.693 51.683,0.997 53.040,1.355 54.340,1.768 55.586,2.234 56.780,2.754 57.924,3.326 59.019,3.951 60.063,4.627 61.059,5.355 62.004,6.133 62.899,6.961 63.744,7.839 64.538,8.766 65.280,9.742 65.970,10.766 66.607,11.839 67.191,12.960 67.721,14.132 68.197,15.353 68.617,16.628 68.983,17.958 69.293,19.349 69.547,20.809 69.745,22.353 69.887,24.008 69.972,25.839 70.000,28.250 69.972,30.661 69.887,32.492 69.745,34.147 69.547,35.691 69.293,37.151 68.983,38.542 68.617,39.872 68.197,41.147 67.721,42.368 67.191,43.540 66.607,44.661 65.970,45.734 65.280,46.758 64.538,47.734 63.744,48.661 62.899,49.539 62.004,50.367 61.059,51.145 60.063,51.873 59.019,52.549 57.924,53.174 56.780,53.746 55.586,54.266 54.340,54.732 53.040,55.145 51.683,55.503 50.264,55.807 48.775,56.056 47.200,56.250 45.512,56.389 43.645,56.472 41.185,56.500 6.600,56.500 6.600,44.620 41.185,44.620 42.368,44.603 43.345,44.551 44.252,44.466 45.114,44.346 45.941,44.193 46.737,44.005 47.504,43.785 48.244,43.531 48.959,43.244 49.648,42.926 50.311,42.575 50.947,42.193 51.558,41.780 52.141,41.336 52.697,40.863 53.225,40.361 53.725,39.829 54.195,39.270 54.636,38.683 55.047,38.069 55.427,37.429 55.775,36.762 56.092,36.069 56.377,35.351 56.629,34.606 56.849,33.834 57.035,33.034 57.188,32.202 57.307,31.335 57.392,30.422 57.443,29.440 57.460,28.250 57.443,27.060 57.392,26.078 57.307,25.165 57.188,24.298 57.035,23.466 56.849,22.666 56.629,21.894 56.377,21.149 56.092,20.431 55.775,19.738 55.427,19.071 55.047,18.431 54.636,17.817 54.195,17.230 53.725,16.671 53.225,16.139 52.697,15.637 52.141,15.164 51.558,14.720 50.947,14.307 50.311,13.925 49.648,13.574 48.959,13.256 48.244,12.969 47.504,12.715 46.737,12.495 45.941,12.307 45.114,12.154 44.252,12.034 43.345,11.949 42.368,11.897 41.185,11.880 0.000,11.880"
+                    />
+                    <polygon
+                      points="28.127,50.798 42.914,50.798 72.500,100.000 57.713,100.000"
+                    />
+                  </g>
+                  <g transform="translate(110.300,0)">
+                    <rect x="0" y="0" width="13.200" height="100.000" />
+                    <polygon
+                      points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                    />
+                    <polygon
+                      points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                    />
+                    <polygon
+                      points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                    />
+                  </g>
+                  <g transform="translate(199.700,0)">
+                    <polygon
+                      points="0.000,0.000 13.422,0.000 38.760,66.419 64.098,0.000 77.520,0.000 38.760,101.600"
+                    />
+                  </g>
+                  <g transform="translate(307.460,0)">
+                    <rect x="0" y="0" width="13.200" height="100.000" />
+                    <polygon
+                      points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                    />
+                    <polygon
+                      points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                    />
+                    <polygon
+                      points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                    />
+                  </g>
+                  <g transform="translate(408.620,0)">
+                    <rect x="0" y="0" width="13.200" height="100.000" />
+                    <polygon
+                      points="12.200,49.000 53.176,0.000 69.360,0.000 29.384,49.000 69.360,100.000 53.176,100.000"
+                    />
+                  </g>
+                  <g transform="translate(514.940,0)">
+                    <rect x="0" y="0" width="13.200" height="100.000" />
+                    <polygon
+                      points="0.000,0.000 59.160,0.000 54.408,11.880 0.000,11.880"
+                    />
+                    <polygon
+                      points="0.000,42.560 51.469,42.560 46.717,54.440 0.000,54.440"
+                    />
+                    <polygon
+                      points="0.000,88.120 54.408,88.120 59.160,100.000 0.000,100.000"
+                    />
+                  </g>
+                  <g transform="translate(616.100,0)">
+                    <polygon
+                      points="0.000,100.000 0.000,-1.600 62.280,68.177 62.280,0.000 75.480,0.000 75.480,101.600 13.200,31.823 13.200,100.000"
+                    />
+                  </g>
+                </g>
+              </svg>
             </a>
-            <a
-              href="https://www.linkedin.com/in/rifathossain47/"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn Profile"
-            >
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="mailto:rifat8851@gmail.com" aria-label="Send Email">
-              <i class="fas fa-envelope"></i>
-            </a>
+            <p class="footer-desc">
+              MyCUETBus is a REVEKEN Systems IoT &amp; mobility product
+              delivering real-time campus shuttle telemetry for Chittagong
+              University of Engineering &amp; Technology (CUET).
+            </p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h2>Distribution</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://github.com/RifatHossaiN47/MyCUETBus/releases/download/v5.0.0/MyCUETBusV5.apk"
+                    download
+                    >Download APK</a
+                  >
+                </li>
+                <li><a href="version.json">version.json</a></li>
+                <li><a href="#install-guide">Install Guide</a></li>
+                <li>
+                  <a
+                    href="https://github.com/RifatHossaiN47/MyCUETBus"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Mobile Repository</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h2>REVEKEN</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://reveken.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >reveken.web.app</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://shonkolpo.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Shonkolpo</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://biddankur.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Biddankur</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/reveken-hq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >GitHub HQ</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h2>Architect</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://rifathossen47.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >rifathossen47.web.app</a
+                  >
+                </li>
+                <li><a href="mailto:rifat8851@gmail.com">rifat8851@gmail.com</a></li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/rifathossain47/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >LinkedIn</a
+                  >
+                </li>
+                <li><a href="mailto:revekenhq@gmail.com">revekenhq@gmail.com</a></li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="footer-info">
-          <p>&copy; 2025 KrakenByte Technologies. All rights reserved.</p>
-          <p>
-            Visit us at
-            <a href="https://krakenbyte.com" target="_blank" rel="noopener"
-              >krakenbyte.com</a
-            >
-          </p>
-          <p style="margin-top: 10px; font-size: 0.9rem">
-            Made with ❤️ for CUET students
-          </p>
+        <div class="footer-bottom">
+          <span>&copy; 2026 REVEKEN. All rights reserved.</span>
+          <span>Engineered in Bangladesh for CUET.</span>
         </div>
       </div>
     </footer>
 
     <script>
-      // Enhanced download handling with better UX
-      function handleDownload(button) {
-        const btnText = button.querySelector(".btn-text");
-        const loading = button.querySelector(".loading");
-
-        // Show loading state
-        btnText.style.display = "none";
-        loading.style.display = "flex";
-        button.style.pointerEvents = "none";
-
-        // Reset after 3 seconds
+      function handleDownload(anchor) {
+        const label = anchor.querySelector("[data-dl-label]");
+        if (!label) return;
+        const originalHtml = label.innerHTML;
+        label.textContent = "Downloading APK…";
         setTimeout(() => {
-          btnText.style.display = "inline";
-          loading.style.display = "none";
-          button.style.pointerEvents = "auto";
-        }, 3000);
-
-        // Track download analytics (if you have analytics)
-        if (typeof gtag !== "undefined") {
-          gtag("event", "download", {
-            event_category: "app",
-            event_label: "MyCUETBus APK v5.0.0",
-          });
-        }
+          label.innerHTML = originalHtml;
+        }, 2500);
       }
 
-      // Add smooth scrolling for better UX
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        });
-      });
+      async function copyEmail(email, btn) {
+        const span = btn.querySelector("span");
+        const status = document.getElementById("copyStatus");
+        try {
+          await navigator.clipboard.writeText(email);
+          if (span) span.textContent = "Copied";
+          if (status) status.textContent = "Email copied to clipboard.";
+        } catch (_) {
+          if (status) status.textContent = email;
+        }
+        setTimeout(() => {
+          if (span) span.textContent = "Copy Email";
+        }, 2000);
+      }
 
-      // Simple error handling for broken images
-      document.querySelectorAll("img").forEach((img) => {
-        img.addEventListener("error", function () {
-          this.style.display = "none";
-        });
-      });
+      fetch("version.json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !data.version) return;
+          const ver = String(data.version).replace(/^v/i, "");
+          document.querySelectorAll("[data-version-badge]").forEach((el) => {
+            const isUpper = el.textContent === el.textContent.toUpperCase();
+            el.textContent = (isUpper ? "V" : "v") + ver;
+          });
+        })
+        .catch(() => {});
     </script>
   </body>
 </html>
